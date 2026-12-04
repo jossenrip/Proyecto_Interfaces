@@ -95,7 +95,7 @@
   }
 
   fieldset {
-    padding: var(--espacio-s);
+    padding: var(--espacio-m);
     border: 1px solid var(--color-borde-control);
     border-radius: var(--radio-tarjeta);
   }
@@ -128,10 +128,6 @@
 
   fieldset > * + * {
     margin-block-start: var(--espacio-s);
-  }
-
-  fieldset {
-    padding: var(--espacio-m);
   }
 
   input[type="radio"],
