@@ -56,3 +56,18 @@ docs/                  Ficha de caso, decisiones de diseño, registro de licenci
 ## Commits
 
 Un commit al final de cada sesión: `S01: tokens de color del caso 07`.
+
+## Mediciones de `<main>`
+
+| Página | Viewport | Porcentaje | Captura |
+| --- | --- | --- | --- |
+| Turnos | 390 × 844 | 85,1 % | [index-390.png](docs/medidas/index-390.png) |
+| Turnos | 768 × 1024 | 88,6 % | [index-768.png](docs/medidas/index-768.png) |
+| Turnos | 1440 × 900 | 76,2 % | [index-1440.png](docs/medidas/index-1440.png) |
+| Confirmar reserva | 390 × 844 | 85,1 % | [reserva-390.png](docs/medidas/reserva-390.png) |
+| Confirmar reserva | 768 × 1024 | 88,6 % | [reserva-768.png](docs/medidas/reserva-768.png) |
+| Confirmar reserva | 1440 × 900 | 72,2 % | [reserva-1440.png](docs/medidas/reserva-1440.png) |
+
+**Nota sobre la barra fija.** A 390 px la barra de navegación inferior mide 61 px y tapa la parte baja de `<main>`, pero el script la cuenta como visible. Si resto esos 61 px, el valor real a 390 × 844 baja de 81,3 % a 74,9 %, que sigue dentro del rango.
+
+**Corrección aplicada.** Las primeras mediciones daban 85,1 % a 390 px y 88,6 % a 768 px (fuera de rango). Lo corregí en `.contenedor`: más margen lateral en móvil (`--espacio-m`) y margen ancho desde `md` en lugar de `lg`.

@@ -119,3 +119,34 @@ La especificidad máxima se mantiene en `(0,2,0)` y no se utiliza `!important`.
 ## 8. Datos del proyecto
 
 Todos los datos de Residencial Los Almendros son ficticios y se utilizan únicamente para este proyecto académico de Diseño de Interfaces Web.
+
+## Decisiones por dispositivo
+
+### Menú: barra inferior en móvil y cabecera en escritorio
+
+Uso un único `<nav class="menu">`. El CSS decide dónde se ve: fijo abajo por defecto y, desde `md`, en la cabecera con `position: static`. En móvil el pulgar llega mejor a la parte baja de la pantalla. En escritorio hay ancho de sobra y la cabecera es lo que el usuario espera.
+
+**Orden del foco.** El HTML no cambia: el menú está justo después de la marca, así que con Tab el foco pasa por él en ese orden aunque se vea abajo. No es un problema, porque el orden del foco coincide con el orden del código y con la lectura, y el anillo de foco sigue visible. El relleno inferior de `.pagina` evita que la barra tape el final del pie.
+
+### Resumen de la reserva: encima en móvil y a la derecha en escritorio
+
+En móvil hay una sola columna y el usuario ve primero qué está reservando antes de rellenar el formulario. Desde `lg` sobra ancho, así que el resumen pasa a una columna a la derecha con `position: sticky` y se queda visible mientras se rellena. El orden del HTML no cambia (resumen antes del formulario): solo se recoloca con la rejilla, de modo que el lector de pantalla y el teclado siguen el mismo orden en todos los tamaños.
+
+### Rejilla de turnos sin breakpoints
+
+La lista usa `repeat(auto-fill, minmax(min(100%, 14rem), 1fr))`. El número de columnas depende del ancho disponible y no del dispositivo: salen 4 columnas a 1440 px, 3 a 1024 px y 1 a 390 px sin escribir ninguna media query. `min(100%, 14rem)` evita el desborde si el usuario amplía el texto al 200 %. Además no hay reglas por tamaño que mantener.
+
+### Alternativa descartada: menú arriba también en móvil
+
+Descarté dejar el menú en la cabecera en móvil (visible o desplegable). Medí `<main>` a 390 × 844 con las dos versiones:
+
+| Versión | `<main>` visible |
+| --- | --- |
+| Barra inferior (valor real, restando la barra de 61 px) | 74,9 % |
+| Menú arriba, visible en la cabecera (122 px) | 75,0 % |
+
+El espacio útil es prácticamente el mismo, así que arriba no se gana nada. En cambio:
+
+- **Ergonomía:** los enlaces quedan lejos del pulgar.
+- **Accesibilidad:** un menú desplegable oculta la navegación detrás de un botón.
+- **Mantenimiento:** necesitaría JavaScript o un truco de CSS para el estado abierto y cerrado, y el proyecto no usa JavaScript.

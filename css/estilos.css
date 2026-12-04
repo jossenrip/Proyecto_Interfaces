@@ -15,6 +15,8 @@
     --color-exito: light-dark(#047857, #6ee7b7);
     --color-exito-tenue: light-dark(#ecfdf5, #022c22);
     --color-foco: light-dark(#2256bb, #77a4f6);
+    --color-incidencia: light-dark(#b42318, #fda29b);
+    --color-incidencia-hover: light-dark(#912018, #fecdca);
     --paso-menos-1: clamp(0.8333rem, 0.8111rem + 0.099vw, 0.9rem);
     --paso-0: clamp(1rem, 0.9583rem + 0.185vw, 1.125rem);
     --paso-1: clamp(1.2rem, 1.1312rem + 0.306vw, 1.4063rem);
@@ -188,14 +190,6 @@
     border-radius: var(--radio-control);
     padding-inline: var(--espacio-xs);
   }
-  input[type=radio],
-  input[type=checkbox] {
-    inline-size: 1.125rem;
-    block-size: 1.125rem;
-    margin-inline-end: var(--espacio-2xs);
-    accent-color: var(--color-acento);
-    vertical-align: middle;
-  }
   main {
     padding-block: var(--espacio-l);
   }
@@ -204,6 +198,14 @@
   }
   fieldset > * + * {
     margin-block-start: var(--espacio-s);
+  }
+  input[type=radio],
+  input[type=checkbox] {
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    margin-inline-end: var(--espacio-2xs);
+    accent-color: var(--color-acento);
+    vertical-align: middle;
   }
   dt {
     font-weight: 700;
@@ -215,6 +217,23 @@
     border: 1px solid var(--color-borde-control);
     border-radius: var(--radio-control);
     padding-inline: var(--espacio-xs);
+  }
+}
+@layer layout {
+  /* Rejilla de página: cabecera, contenido y pie. */
+  .pagina {
+    /* Alto de la futura barra inferior: objetivo táctil + relleno arriba y abajo. */
+    --altura-menu: calc(2.75rem + 2 * var(--espacio-2xs));
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-block-size: 100dvh;
+    /* Móvil: hueco para que la barra fija no tape el final del pie. */
+    padding-block-end: var(--altura-menu);
+  }
+  @media (min-width: 48em) {
+    .pagina {
+      padding-block-end: 0;
+    }
   }
 }
 @layer layout {
@@ -262,21 +281,54 @@
     font-weight: 700;
     text-decoration: none;
   }
+  /* Móvil: barra fija abajo, de borde a borde. */
+  .menu {
+    position: fixed;
+    inset-block-end: 0;
+    inset-inline: 0;
+    z-index: 1;
+    min-block-size: var(--altura-menu);
+    padding-block: var(--espacio-2xs);
+    padding-inline: var(--espacio-2xs);
+    border-block-start: 1px solid var(--color-borde);
+    background-color: var(--color-superficie);
+    /* Desde md vuelve al flujo normal de la cabecera. */
+  }
+  @media (min-width: 48em) {
+    .menu {
+      position: static;
+      min-block-size: 0;
+      padding: 0;
+      border-block-start: 0;
+    }
+  }
+  /* Móvil: tres columnas iguales, una por enlace. */
   .menu__lista {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--espacio-xs);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--espacio-2xs);
     margin: 0;
     padding: 0;
     list-style: none;
+    /* Desde md: en fila con Flexbox, como en la Fase 2. */
   }
+  @media (min-width: 48em) {
+    .menu__lista {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--espacio-xs);
+    }
+  }
+  /* El enlace ocupa toda su celda con el texto centrado. */
   .menu__enlace {
     min-block-size: 2.75rem;
     min-inline-size: 2.75rem;
-    display: inline-flex;
+    display: flex;
     align-items: center;
+    justify-content: center;
     padding-inline: var(--espacio-xs);
     border-radius: var(--radio-control);
+    text-align: center;
     text-decoration: none;
   }
   .menu__enlace:hover {
@@ -308,6 +360,7 @@
     color: var(--color-texto-suave);
     font-style: normal;
     line-height: var(--interlineado-texto);
+    overflow-wrap: anywhere;
   }
   /* Organiza los enlaces legales sin viñetas. */
   .pie__enlaces {
@@ -338,6 +391,110 @@
     text-align: center;
   }
 }
+@layer layout {
+  /* Caja con desplazamiento horizontal propio: la tabla se desplaza dentro, no la página. */
+  .desplazable {
+    overflow-x: auto;
+  }
+}
+@layer layout {
+  /* Confirmar reserva. Móvil: una columna con el resumen encima del formulario. */
+  .reserva {
+    display: grid;
+    gap: var(--espacio-m);
+    /* El <main> se estira por la rejilla de página: sin esto, los huecos crecen entre filas. */
+    align-content: start;
+    /* Desde lg: formulario flexible (doble de ancho) y resumen a la derecha. */
+  }
+  @media (min-width: 64em) {
+    .reserva {
+      grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+    }
+  }
+  /* La rejilla ya separa con gap: anula el margen que añade la regla base "* + *". */
+  .reserva > * {
+    margin-block-start: 0;
+  }
+  .reserva__titulo {
+    grid-column: 1/-1;
+  }
+  @media (min-width: 64em) {
+    .reserva__resumen {
+      grid-column: 2;
+      grid-row: 2;
+      /* Fijo al hacer scroll; align-self evita que se estire a la altura de la fila. */
+      position: sticky;
+      inset-block-start: var(--espacio-m);
+      align-self: start;
+    }
+  }
+  @media (min-width: 64em) {
+    .reserva__formulario {
+      grid-column: 1;
+      grid-row: 2;
+    }
+  }
+}
+@layer layout {
+  /* Lista de turnos: tantas columnas como quepan, sin ningún breakpoint. */
+  .turnos__lista {
+    display: grid;
+    gap: var(--espacio-s);
+    /*
+      minmax(min(100%, 14rem), 1fr): cada columna mide como mínimo 14rem,
+      pero min() impide que ese mínimo supere el 100 % del contenedor.
+      Si solo pusiéramos 14rem y el usuario ampliara el texto del navegador
+      al 200 %, 14rem serían 28 rem reales (más que una pantalla de móvil):
+      la columna no cabría y la página tendría scroll horizontal.
+      Con min(), en ese caso la columna se encoge al ancho disponible.
+    */
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  }
+  /* La rejilla ya separa con gap: se anula el margen inferior de label en base. */
+  .turnos__lista > .turno {
+    margin-block-end: 0;
+  }
+}
+@layer layout {
+  /* Páginas de lectura. Móvil: una columna con el índice encima del texto. */
+  .lectura {
+    display: grid;
+    gap: var(--espacio-m);
+    align-content: start;
+  }
+  /* Con índice, desde lg: columna lateral de ancho fijo en rem y texto a la derecha. */
+  .lectura:has(.lectura__indice) {
+    /* En pantallas grandes se ensancha la columna del índice. */
+  }
+  @media (min-width: 64em) {
+    .lectura:has(.lectura__indice) {
+      grid-template-columns: 14rem minmax(0, 75ch);
+    }
+  }
+  @media (min-width: 90em) {
+    .lectura:has(.lectura__indice) {
+      grid-template-columns: 18rem minmax(0, 75ch);
+    }
+  }
+  /* La rejilla ya separa con gap: se anula el margen que añade la regla base "* + *". */
+  .lectura > * {
+    margin-block-start: 0;
+  }
+  .lectura__titulo,
+  .lectura > p {
+    grid-column: 1/-1;
+  }
+  @media (min-width: 64em) {
+    .lectura__indice {
+      position: sticky;
+      inset-block-start: var(--espacio-m);
+      align-self: start;
+    }
+  }
+  .lectura__cuerpo {
+    max-inline-size: 75ch;
+  }
+}
 @layer components {
   .boton {
     min-block-size: 2.75rem;
@@ -346,13 +503,12 @@
     gap: var(--espacio-2xs);
     align-items: center;
     justify-content: center;
-    padding-block: var(--espacio-2xs);
+    padding-block: var(--espacio-xs);
     padding-inline: var(--espacio-m);
     border: 2px solid transparent;
     border-radius: var(--radio-control);
     background-color: var(--color-acento);
     color: var(--color-sobre-acento);
-    font-size: var(--paso-menos-1);
     font-weight: 700;
     text-decoration: none;
     cursor: pointer;
@@ -372,11 +528,6 @@
   .boton--bloque {
     inline-size: 100%;
   }
-  @media (min-width: 64em) {
-    .boton--bloque {
-      inline-size: auto;
-    }
-  }
   .boton--secundario {
     border-color: currentcolor;
     background-color: transparent;
@@ -384,6 +535,12 @@
   }
   .boton--secundario:hover {
     background-color: var(--color-acento-tenue);
+  }
+  .boton--incidencia {
+    background-color: var(--color-incidencia);
+  }
+  .boton--incidencia:hover {
+    background-color: var(--color-incidencia-hover);
   }
 }
 @layer components {
@@ -568,13 +725,12 @@
   }
 }
 @layer components {
-  /* Limita la anchura para facilitar la lectura de textos largos. */
+  /* Relleno vertical de las páginas de lectura. */
   .lectura {
-    max-inline-size: 75ch;
     padding-block: var(--espacio-l);
   }
   /* Separa visualmente las secciones del contenido. */
-  .lectura__seccion {
+  .lectura__seccion + .lectura__seccion {
     margin-block-start: var(--espacio-xl);
   }
 }

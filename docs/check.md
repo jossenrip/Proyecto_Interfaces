@@ -2,7 +2,7 @@
 --paso-0: clamp(1rem, 0.9583rem + 0.185vw, 1.125rem); ->
 Clamp limitará el valor minimo y máximo comprendido entre el pimer (minimo) y el tercer (maximo) valor, el valor del medio será el ese valor, siempre que el resultado esta comprendido entre los límites, si se sobre pasa por encima, cogerá el valor máximo y por abajo el mínimo
 ```
-Aclaración docente: 1rem=16px 
+Aclaración docente: 1rem=16px
 ```
 
 
@@ -40,5 +40,5 @@ Porque @import está obsoleto y no es aconsejado su uso.
 
 4- Como he comentado antes, creo que si debería ir en el menú principal (entendiendolo como index.html), pero no solo ahí si no en todas las páginas que lleven el pie de página predefinido, ya que yo ubicaria el acceso a incidencias ahí para que sea comodo, agradable para el usuario pero no moleste a la estetica de la barra de navegación
 
-## B1
+
 
