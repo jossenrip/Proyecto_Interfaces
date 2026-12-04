@@ -1,0 +1,14 @@
+@use "../abstracts" as *;
+
+@layer layout {
+  /* Rejilla de página: cabecera, contenido y pie. */
+
+  .pagina {
+    /* Alto de la futura barra inferior: objetivo táctil + relleno arriba y abajo. */
+    --altura-menu: calc(2.75rem + 2 * var(--espacio-2xs));
+
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-block-size: 100dvh;
+  }
+}
