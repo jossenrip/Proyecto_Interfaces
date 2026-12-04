@@ -157,16 +157,19 @@
     inline-size: 100%;
     border-collapse: collapse;
   }
+  caption {
+    padding-block-end: var(--espacio-xs);
+    font-weight: 700;
+    text-align: start;
+  }
   th,
   td {
-    padding: var(--espacio-xs);
+    padding: var(--espacio-2xs);
     border: 1px solid var(--color-borde);
-  }
-  td {
-    text-align: right;
+    text-align: start;
   }
   fieldset {
-    padding: var(--espacio-s);
+    padding: var(--espacio-m);
     border: 1px solid var(--color-borde-control);
     border-radius: var(--radio-tarjeta);
   }
@@ -177,10 +180,38 @@
     display: block;
     margin-block-end: var(--espacio-xs);
   }
-  input,
+  input:not([type=radio], [type=checkbox]),
   select {
     min-block-size: 2.75rem;
     min-inline-size: 2.75rem;
+    border: 1px solid var(--color-borde-control);
+    border-radius: var(--radio-control);
+    padding-inline: var(--espacio-xs);
+  }
+  input[type=radio],
+  input[type=checkbox] {
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    margin-inline-end: var(--espacio-2xs);
+    accent-color: var(--color-acento);
+    vertical-align: middle;
+  }
+  main {
+    padding-block: var(--espacio-l);
+  }
+  :is(main, article, section, form) > * + * {
+    margin-block-start: var(--espacio-m);
+  }
+  fieldset > * + * {
+    margin-block-start: var(--espacio-s);
+  }
+  dt {
+    font-weight: 700;
+  }
+  dd {
+    margin-inline-start: 0;
+  }
+  textarea {
     border: 1px solid var(--color-borde-control);
     border-radius: var(--radio-control);
     padding-inline: var(--espacio-xs);
@@ -197,6 +228,116 @@
     }
   }
 }
+@layer layout {
+  .salto {
+    position: absolute;
+    inset-block-start: var(--espacio-2xs);
+    inset-inline-start: var(--espacio-2xs);
+    z-index: 1;
+    padding: var(--espacio-xs);
+    border-radius: var(--radio-control);
+    background-color: var(--color-acento);
+    color: var(--color-sobre-acento);
+    font-weight: 700;
+    transform: translateY(-200%);
+  }
+  .salto:focus {
+    transform: translateY(0);
+  }
+  .cabecera {
+    border-block-end: 1px solid var(--color-borde);
+    background-color: var(--color-superficie);
+  }
+  .cabecera__interior {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-s);
+    align-items: center;
+    justify-content: space-between;
+    padding-block: var(--espacio-s);
+  }
+  .cabecera__marca {
+    color: var(--color-texto);
+    font-size: var(--paso-1);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .menu__lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .menu__enlace {
+    min-block-size: 2.75rem;
+    min-inline-size: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+    padding-inline: var(--espacio-xs);
+    border-radius: var(--radio-control);
+    text-decoration: none;
+  }
+  .menu__enlace:hover {
+    background-color: var(--color-acento-tenue);
+  }
+  .menu__enlace[aria-current=page] {
+    background-color: var(--color-acento-tenue);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.3em;
+  }
+}
+@layer layout {
+  /* Pie común con los datos legales ficticios. */
+  .pie {
+    margin-block-start: var(--espacio-xl);
+    border-block-start: 1px solid var(--color-borde);
+    background-color: var(--color-superficie);
+  }
+  /* Organiza los bloques internos del pie. */
+  .pie__interior {
+    display: grid;
+    gap: var(--espacio-m);
+    padding-block: var(--espacio-l);
+  }
+  /* Presenta los datos de contacto sin cursiva. */
+  .pie__datos {
+    color: var(--color-texto-suave);
+    font-style: normal;
+    line-height: var(--interlineado-texto);
+  }
+  /* Organiza los enlaces legales sin viñetas. */
+  .pie__enlaces {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-s);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* Identifica la web como proyecto académico ficticio. */
+  .pie__nota {
+    margin: 0;
+  }
+}
+@layer layout {
+  /* Representa un bloque provisional dentro del wireframe. */
+  .hueco {
+    display: grid;
+    min-block-size: 8rem;
+    max-inline-size: none;
+    place-items: center;
+    padding: var(--espacio-m);
+    border: 2px dashed var(--color-borde-control);
+    border-radius: var(--radio-tarjeta);
+    background-color: var(--color-superficie);
+    color: var(--color-texto-suave);
+    text-align: center;
+  }
+}
 @layer components {
   .boton {
     min-block-size: 2.75rem;
@@ -205,12 +346,13 @@
     gap: var(--espacio-2xs);
     align-items: center;
     justify-content: center;
-    padding-block: var(--espacio-xs);
+    padding-block: var(--espacio-2xs);
     padding-inline: var(--espacio-m);
     border: 2px solid transparent;
     border-radius: var(--radio-control);
     background-color: var(--color-acento);
     color: var(--color-sobre-acento);
+    font-size: var(--paso-menos-1);
     font-weight: 700;
     text-decoration: none;
     cursor: pointer;
@@ -230,6 +372,11 @@
   .boton--bloque {
     inline-size: 100%;
   }
+  @media (min-width: 64em) {
+    .boton--bloque {
+      inline-size: auto;
+    }
+  }
   .boton--secundario {
     border-color: currentcolor;
     background-color: transparent;
@@ -241,10 +388,12 @@
 }
 @layer components {
   .turno {
+    min-block-size: 2.75rem;
+    min-inline-size: 2.75rem;
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: var(--espacio-2xs);
-    min-block-size: 44px;
     padding: var(--espacio-s);
     border: 2px solid var(--color-borde);
     border-radius: var(--radio-tarjeta);
@@ -269,7 +418,7 @@
   }
   .turno:has(:disabled) {
     border-style: dashed;
-    opacity: 0.7;
+    background-color: var(--color-fondo);
     cursor: not-allowed;
   }
   .turno:has(:focus-visible) {
@@ -416,115 +565,6 @@
   .aviso__concepto {
     font-family: var(--fuente-mono);
     overflow-wrap: anywhere;
-  }
-}
-@layer components {
-  /* Enlace que permite saltar directamente al contenido principal. */
-  .salto {
-    position: absolute;
-    inset-block-start: var(--espacio-2xs);
-    inset-inline-start: var(--espacio-2xs);
-    z-index: 1;
-    padding: var(--espacio-xs);
-    border-radius: var(--radio-control);
-    background-color: var(--color-acento);
-    color: var(--color-sobre-acento);
-    font-weight: 700;
-    transform: translateY(-200%);
-  }
-  /* Hace visible el enlace de salto al recibir foco. */
-  .salto:focus-visible {
-    transform: translateY(0);
-  }
-  /* Cabecera común de las páginas del portal. */
-  .cabecera {
-    border-block-end: 1px solid var(--color-borde);
-    background-color: var(--color-superficie);
-  }
-  /* Organiza la marca y la navegación principal. */
-  .cabecera__interior {
-    display: flex;
-    flex-direction: column;
-    gap: var(--espacio-s);
-    padding-block: var(--espacio-s);
-  }
-  /* Enlace que muestra el nombre de la comunidad. */
-  .cabecera__marca {
-    color: var(--color-texto);
-    font-size: var(--paso-1);
-    font-weight: 700;
-    text-decoration: none;
-  }
-  /* Elimina las viñetas y organiza los enlaces del menú. */
-  .menu__lista {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--espacio-xs);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  /* Define el área táctil de cada enlace del menú. */
-  .menu__enlace {
-    min-block-size: 2.75rem;
-    min-inline-size: 2.75rem;
-    display: inline-flex;
-    align-items: center;
-    padding-inline: var(--espacio-xs);
-    border-radius: var(--radio-control);
-    text-decoration: none;
-  }
-  /* Destaca el enlace sobre el que se sitúa el puntero. */
-  .menu__enlace:hover {
-    background-color: var(--color-acento-tenue);
-  }
-}
-@layer components {
-  /* Pie común con los datos legales ficticios. */
-  .pie {
-    margin-block-start: var(--espacio-xl);
-    border-block-start: 1px solid var(--color-borde);
-    background-color: var(--color-superficie);
-  }
-  /* Organiza los bloques internos del pie. */
-  .pie__interior {
-    display: grid;
-    gap: var(--espacio-m);
-    padding-block: var(--espacio-l);
-  }
-  /* Presenta los datos de contacto sin cursiva. */
-  .pie__datos {
-    color: var(--color-texto-suave);
-    font-style: normal;
-    line-height: var(--interlineado-texto);
-  }
-  /* Organiza los enlaces legales sin viñetas. */
-  .pie__enlaces {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--espacio-s);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  /* Identifica la web como proyecto académico ficticio. */
-  .pie__nota {
-    margin: 0;
-  }
-}
-@layer components {
-  /* Representa un bloque provisional dentro del wireframe. */
-  .hueco {
-    display: grid;
-    min-block-size: 8rem;
-    max-inline-size: none;
-    place-items: center;
-    padding: var(--espacio-m);
-    border: 2px dashed var(--color-borde-control);
-    border-radius: var(--radio-tarjeta);
-    background-color: var(--color-superficie);
-    color: var(--color-texto-suave);
-    text-align: center;
   }
 }
 @layer components {

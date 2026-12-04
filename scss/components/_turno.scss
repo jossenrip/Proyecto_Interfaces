@@ -1,5 +1,5 @@
 // =============================================================
-// COMPONENTE · TARJETA DE TURNO  (TODO Fase 1: complétalo tú)
+// COMPONENTE · TARJETA DE TURNO
 // -------------------------------------------------------------
 // Elegir un turno es elegir UNA opción de un formulario, así que
 // la tarjeta es un <label> que envuelve un radio (ver guia.html):
@@ -26,10 +26,12 @@
 
 @layer components {
   .turno {
+    @include objetivo-tactil;
+
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: var(--espacio-2xs);
-    min-block-size: 44px;
     padding: var(--espacio-s);
     border: 2px solid var(--color-borde);
     border-radius: var(--radio-tarjeta);
@@ -61,7 +63,7 @@
 
   .turno:has(:disabled) {
     border-style: dashed;
-    opacity: 0.7;
+    background-color: var(--color-fondo);
     cursor: not-allowed;
   }
 

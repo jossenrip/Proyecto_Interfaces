@@ -10,7 +10,7 @@ Dirección:
 Paseo de Los Almendros, 4 · 00000 Localidad Ficticia
 
 Correo:
-administracion@losalmendros.com
+administracion@losalmendros.example
 
 Teléfono Bizum:
 600 000 000

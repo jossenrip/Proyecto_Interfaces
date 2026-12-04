@@ -51,10 +51,6 @@
     font-size: 0.9em;
   }
 
-  // TODO Fase 1: redefine al menos estos elementos con tokens
-  //   p (medida máxima de línea en ch), small, strong,
-  //   ul/ol, hr, table/th/td, fieldset/legend, label, input, select
-
   p {
     max-inline-size: 65ch;
     text-wrap: pretty;
@@ -85,14 +81,17 @@
     border-collapse: collapse;
   }
 
-  th,
-  td {
-    padding: var(--espacio-xs);
-    border: 1px solid var(--color-borde);
+  caption {
+    padding-block-end: var(--espacio-xs);
+    font-weight: 700;
+    text-align: start;
   }
 
+  th,
   td {
-    text-align: right;
+    padding: var(--espacio-2xs);
+    border: 1px solid var(--color-borde);
+    text-align: start;
   }
 
   fieldset {
@@ -110,13 +109,46 @@
     margin-block-end: var(--espacio-xs);
   }
 
-  input,
+  input:not([type="radio"], [type="checkbox"]),
   select {
     @include objetivo-tactil;
 
     border: 1px solid var(--color-borde-control);
     border-radius: var(--radio-control);
     padding-inline: var(--espacio-xs);
+  }
+
+  main {
+    padding-block: var(--espacio-l);
+  }
+
+  :is(main, article, section, form) > * + * {
+    margin-block-start: var(--espacio-m);
+  }
+
+  fieldset > * + * {
+    margin-block-start: var(--espacio-s);
+  }
+
+  fieldset {
+    padding: var(--espacio-m);
+  }
+
+  input[type="radio"],
+  input[type="checkbox"] {
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    margin-inline-end: var(--espacio-2xs);
+    accent-color: var(--color-acento);
+    vertical-align: middle;
+  }
+
+  dt {
+    font-weight: 700;
+  }
+
+  dd {
+    margin-inline-start: 0;
   }
 
   textarea {

@@ -3,7 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- TODO Fase 1: nombre de la comunidad de tu ficha de caso -->
   <title>Guía de estilo · Residencial Los Almendros</title>
   <link rel="stylesheet" href="css/estilos.css">
 </head>
@@ -76,7 +75,7 @@
             <td><span class="muestra" style="--muestra: var(--color-texto-suave)"></span></td>
             <td><code>--color-texto-suave</code></td>
             <td>Texto secundario y explicaciones</td>
-            <td>4,6:1 sobre superficie</td>
+            <td>4,8:1 sobre superficie</td>
             <td>5,7:1 sobre superficie</td>
           </tr>
 
@@ -92,8 +91,8 @@
             <td><span class="muestra" style="--muestra: var(--color-borde-control)"></span></td>
             <td><code>--color-borde-control</code></td>
             <td>Bordes de campos y controles</td>
-            <td>≥ 3:1 sobre superficie</td>
-            <td>≥ 3:1 sobre superficie</td>
+            <td>4,8:1 sobre superficie</td>
+            <td>5,7:1 sobre superficie</td>
           </tr>
 
           <tr>
@@ -108,32 +107,32 @@
             <td><span class="muestra" style="--muestra: var(--color-acento-hover)"></span></td>
             <td><code>--color-acento-hover</code></td>
             <td>Estado hover de elementos interactivos</td>
-            <td>Texto claro sobre el color</td>
-            <td>Texto oscuro sobre el color</td>
+            <td>9,2:1 con texto sobre-acento</td>
+            <td>10,2:1 con texto sobre-acento</td>
           </tr>
 
           <tr>
             <td><span class="muestra" style="--muestra: var(--color-sobre-acento)"></span></td>
             <td><code>--color-sobre-acento</code></td>
             <td>Texto situado sobre el color de acento</td>
-            <td>≥ 4,5:1</td>
-            <td>≥ 4,5:1</td>
+            <td>6,7:1 sobre acento</td>
+            <td>7,2:1 sobre acento</td>
           </tr>
 
           <tr>
             <td><span class="muestra" style="--muestra: var(--color-acento-tenue)"></span></td>
             <td><code>--color-acento-tenue</code></td>
             <td>Fondos suaves de selección y avisos</td>
-            <td>No aplica</td>
-            <td>No aplica</td>
+            <td>6,3:1 con texto acento</td>
+            <td>7,3:1 con texto acento</td>
           </tr>
 
           <tr>
             <td><span class="muestra" style="--muestra: var(--color-exito)"></span></td>
             <td><code>--color-exito</code></td>
             <td>Mensajes y estados correctos</td>
-            <td>≥ 4,5:1 sobre fondo tenue</td>
-            <td>≥ 4,5:1 sobre fondo tenue</td>
+            <td>5,2:1 sobre exito-tenue</td>
+            <td>9,9:1 sobre exito-tenue</td>
           </tr>
 
           <tr>
@@ -148,10 +147,9 @@
             <td><span class="muestra" style="--muestra: var(--color-foco)"></span></td>
             <td><code>--color-foco</code></td>
             <td>Anillo de foco del teclado</td>
-            <td>≥ 3:1 sobre fondo</td>
-            <td>≥ 3:1 sobre fondo</td>
+            <td>6,4:1 sobre fondo</td>
+            <td>7,2:1 sobre fondo</td>
           </tr>
-          <!-- TODO Fase 1: una fila por cada token de $tema, con su uso y sus contrastes -->
         </tbody>
       </table>
       </div>
@@ -169,7 +167,6 @@
       <p class="guia__tipo" style="--tam: var(--paso-1)">Paso 1 · Destacado</p>
       <p class="guia__tipo" style="--tam: var(--paso-0)">Paso 0 · Texto de lectura</p>
       <p class="guia__tipo" style="--tam: var(--paso-menos-1)">Paso −1 · Pie legal y notas</p>
-      <!-- TODO Fase 1: justifica fuente, base y razones en docs/decisiones.md -->
     </section>
 
     <!-- ===================================================== -->
@@ -230,7 +227,6 @@
       <button class="boton boton--bloque" type="button">Ancho completo (móvil)</button>
 
       <h3>Tarjeta de turno</h3>
-      <!-- TODO Fase 1: completa scss/components/_turno.scss hasta que los 3 estados se distingan sin depender del color -->
       <fieldset class="guia__fila">
         <legend>Turnos del jueves 29 de octubre</legend>
         <label class="turno">
@@ -250,7 +246,6 @@
         </label>
       </fieldset>
 
-      <!-- TODO Fase 1: contador de invitados y aviso de pago -->
       <h3>Contador de invitados</h3>
 
       <fieldset class="invitados">
@@ -299,32 +294,31 @@
       </fieldset>
 
       <h3>Aviso de pago</h3>
-        <section class="aviso" aria-labelledby="titulo-pago">
-      <h4 class="aviso__titulo" id="titulo-pago">
-        Pago por Bizum
-      </h4>
-      <dl class="aviso__datos">
-        <div class="aviso__dato">
-          <dt class="aviso__etiqueta">Importe</dt>
-          <dd class="aviso__valor">
-            1,50 € por cada invitado no residente
-          </dd>
-        </div>
-        <div class="aviso__dato">
-          <dt class="aviso__etiqueta">Teléfono</dt>
-          <dd class="aviso__valor">
-            600 000 000
-          </dd>
-        </div>
-        <div class="aviso__dato">
-          <dt class="aviso__etiqueta">Concepto</dt>
-          <dd class="aviso__valor aviso__concepto">
-            RESERVA PADEL ALMENDROS 5ºC
-          </dd>
-        </div>
-      </dl>
-    </section>
-
+      <section class="aviso" aria-labelledby="titulo-pago">
+        <h4 class="aviso__titulo" id="titulo-pago">
+          Pago por Bizum
+        </h4>
+        <dl class="aviso__datos">
+          <div class="aviso__dato">
+            <dt class="aviso__etiqueta">Importe</dt>
+            <dd class="aviso__valor">
+              1,50 € por cada invitado no residente
+            </dd>
+          </div>
+          <div class="aviso__dato">
+            <dt class="aviso__etiqueta">Teléfono</dt>
+            <dd class="aviso__valor">
+              600 000 000
+            </dd>
+          </div>
+          <div class="aviso__dato">
+            <dt class="aviso__etiqueta">Concepto</dt>
+            <dd class="aviso__valor">
+              <code class="aviso__concepto">PADEL 5C 29OCT</code>
+            </dd>
+          </div>
+        </dl>
+      </section>
     </section>
   </main>
 
