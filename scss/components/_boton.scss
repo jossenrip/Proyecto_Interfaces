@@ -60,4 +60,12 @@
       background-color: var(--color-acento-tenue);
     }
   }
+  
+  .boton--incidencia {
+    background-color: var(--color-incidencia);
+
+    &:hover {
+      background-color: var(--color-incidencia-hover);
+    }
+  }
 }
