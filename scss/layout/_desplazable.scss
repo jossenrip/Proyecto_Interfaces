@@ -1,0 +1,9 @@
+@use "../abstracts" as *;
+
+@layer layout {
+  /* Caja con desplazamiento horizontal propio: la tabla se desplaza dentro, no la página. */
+
+  .desplazable {
+    overflow-x: auto;
+  }
+}

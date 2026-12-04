@@ -23,6 +23,7 @@
     color: var(--color-texto-suave);
     font-style: normal;
     line-height: var(--interlineado-texto);
+    overflow-wrap: anywhere;
   }
 
   /* Organiza los enlaces legales sin viñetas. */
