@@ -10,5 +10,12 @@
     display: grid;
     grid-template-rows: auto 1fr auto;
     min-block-size: 100dvh;
+
+    /* Móvil: hueco para que la barra fija no tape el final del pie. */
+    padding-block-end: var(--altura-menu);
+
+    @include desde("md") {
+      padding-block-end: 0;
+    }
   }
 }
