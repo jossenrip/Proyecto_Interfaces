@@ -1,0 +1,47 @@
+@use "../abstracts" as *;
+
+@layer layout {
+  /* Confirmar reserva. Móvil: una columna con el resumen encima del formulario. */
+
+  .reserva {
+    display: grid;
+    gap: var(--espacio-m);
+
+    /* El <main> se estira por la rejilla de página: sin esto, los huecos crecen entre filas. */
+    align-content: start;
+
+    /* Desde lg: formulario flexible (doble de ancho) y resumen a la derecha. */
+    @include desde("lg") {
+      grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+    }
+  }
+
+  /* La rejilla ya separa con gap: anula el margen que añade la regla base "* + *". */
+
+  .reserva > * {
+    margin-block-start: 0;
+  }
+
+  .reserva__titulo {
+    grid-column: 1 / -1;
+  }
+
+  .reserva__resumen {
+    @include desde("lg") {
+      grid-column: 2;
+      grid-row: 2;
+
+      /* Fijo al hacer scroll; align-self evita que se estire a la altura de la fila. */
+      position: sticky;
+      inset-block-start: var(--espacio-m);
+      align-self: start;
+    }
+  }
+
+  .reserva__formulario {
+    @include desde("lg") {
+      grid-column: 1;
+      grid-row: 2;
+    }
+  }
+}
