@@ -1,0 +1,26 @@
+@use "../abstracts" as *;
+
+@layer layout {
+  /* Lista de turnos: tantas columnas como quepan, sin ningún breakpoint. */
+
+  .turnos__lista {
+    display: grid;
+    gap: var(--espacio-s);
+
+    /*
+      minmax(min(100%, 14rem), 1fr): cada columna mide como mínimo 14rem,
+      pero min() impide que ese mínimo supere el 100 % del contenedor.
+      Si solo pusiéramos 14rem y el usuario ampliara el texto del navegador
+      al 200 %, 14rem serían 28 rem reales (más que una pantalla de móvil):
+      la columna no cabría y la página tendría scroll horizontal.
+      Con min(), en ese caso la columna se encoge al ancho disponible.
+    */
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  }
+
+  /* La rejilla ya separa con gap: se anula el margen inferior de label en base. */
+
+  .turnos__lista > .turno {
+    margin-block-end: 0;
+  }
+}

@@ -1,0 +1,47 @@
+@use "../abstracts" as *;
+
+@layer layout {
+  /* Páginas de lectura. Móvil: una columna con el índice encima del texto. */
+
+  .lectura {
+    display: grid;
+    gap: var(--espacio-m);
+    align-content: start;
+  }
+
+  /* Con índice, desde lg: columna lateral de ancho fijo en rem y texto a la derecha. */
+
+  .lectura:has(.lectura__indice) {
+    @include desde("lg") {
+      grid-template-columns: 14rem minmax(0, 75ch);
+    }
+
+    /* En pantallas grandes se ensancha la columna del índice. */
+    @include desde("xl") {
+      grid-template-columns: 18rem minmax(0, 75ch);
+    }
+  }
+
+  /* La rejilla ya separa con gap: se anula el margen que añade la regla base "* + *". */
+
+  .lectura > * {
+    margin-block-start: 0;
+  }
+
+  .lectura__titulo,
+  .lectura > p {
+    grid-column: 1 / -1;
+  }
+
+  .lectura__indice {
+    @include desde("lg") {
+      position: sticky;
+      inset-block-start: var(--espacio-m);
+      align-self: start;
+    }
+  }
+
+  .lectura__cuerpo {
+    max-inline-size: 75ch;
+  }
+}
