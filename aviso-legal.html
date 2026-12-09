@@ -3,240 +3,101 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <!-- Título único de la página de información legal. -->
   <title>Aviso legal · Pádel Residencial Los Almendros</title>
-
-  <!-- Hoja de estilos compilada desde los archivos SCSS. -->
   <link rel="stylesheet" href="css/estilos.css">
 </head>
-
 <body class="pagina">
-  <!-- Permite acceder directamente al contenido con el teclado. -->
   <a class="salto" href="#contenido">Saltar al contenido</a>
 
-  <!-- Cabecera común del portal. -->
   <header class="cabecera">
     <div class="cabecera__interior contenedor">
-      <!-- La marca enlaza con la página principal. -->
-      <a class="cabecera__marca" href="index.html">
-        Pádel Residencial Los Almendros
-      </a>
-
-      <!-- Navegación principal común. -->
+      <a class="cabecera__marca" href="index.html">Pádel Residencial Los Almendros</a>
       <nav class="menu" aria-label="Principal">
         <ul class="menu__lista">
-          <li>
-            <a class="menu__enlace" href="index.html">
-              Turnos
-            </a>
-          </li>
-
-          <li>
-            <a class="menu__enlace" href="mis-turnos.html">
-              Mis turnos
-            </a>
-          </li>
-
-          <li>
-            <a class="menu__enlace" href="normas.html">
-              Normas
-            </a>
-          </li>
+          <li><a class="menu__enlace" href="index.html">Turnos</a></li>
+          <li><a class="menu__enlace" href="mis-turnos.html">Mis turnos</a></li>
+          <li><a class="menu__enlace" href="normas.html">Normas</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <!-- Información legal del titular ficticio del portal. -->
-  <main id="contenido" class="lectura contenedor">
-    <h1 class="lectura__titulo">Aviso legal</h1>
+  <main id="contenido" class="contenedor">
+    <article class="lectura">
+      <h1 class="lectura__titulo">Aviso legal</h1>
+      <p>Este portal forma parte de un proyecto académico ficticio de Diseño de Interfaces Web. Los datos, servicios y reservas mostrados no corresponden a una comunidad real.</p>
 
-    <p>
-      Este portal forma parte de un proyecto académico ficticio de
-      Diseño de Interfaces Web. Los datos, servicios y reservas
-      mostrados no corresponden a una comunidad real.
-    </p>
-
-    <!-- Identifica al titular ficticio responsable del portal. -->
-    <div class="lectura__cuerpo">
-    <section class="lectura__seccion">
-      <h2>Datos del titular</h2>
-
-      <dl>
-        <div>
-          <dt>Razón social</dt>
-          <dd>
-            Comunidad de Propietarios Residencial Los Almendros
-          </dd>
-        </div>
-
-        <div>
-          <dt>CIF ficticio</dt>
-          <dd>H-00000007</dd>
-        </div>
-
-        <div>
-          <dt>Domicilio ficticio</dt>
-          <dd>
-            Paseo de Los Almendros, 4 ·
-            00000 Localidad Ficticia
-          </dd>
-        </div>
-
-        <div>
-          <dt>Correo de contacto</dt>
-          <dd>
-            <a href="mailto:administracion@losalmendros.example">
-              administracion@losalmendros.example
-            </a>
-          </dd>
-        </div>
-      </dl>
-    </section>
-
-    <!-- Define el objetivo del portal de reservas. -->
-    <section class="lectura__seccion">
-      <h2>Objeto del portal</h2>
-
-      <p>
-        El portal permite consultar la disponibilidad de las pistas
-        Central y Norte, reservar turnos de 60 minutos, comunicar la
-        participación de invitados y consultar las reservas propias.
-      </p>
-
-      <p>
-        El servicio está planteado únicamente como ejercicio académico
-        y no permite realizar reservas ni pagos reales.
-      </p>
-    </section>
-
-    <!-- Establece las condiciones básicas de utilización. -->
-    <section class="lectura__seccion">
-      <h2>Condiciones de uso</h2>
-
-      <p>
-        El acceso al portal implica utilizar la información y los
-        formularios de forma responsable. No se permite introducir
-        datos de terceras personas sin autorización ni intentar alterar
-        el funcionamiento del sistema.
-      </p>
-
-      <p>
-        Las condiciones concretas de acceso y comportamiento en las
-        pistas se describen en la página de
-        <a href="normas.html">Normas de uso</a>.
-      </p>
-    </section>
-
-    <!-- Aclara que el contenido se utiliza con fines académicos. -->
-    <section class="lectura__seccion">
-      <h2>Propiedad intelectual</h2>
-
-      <p>
-        El diseño, la estructura, los textos y los componentes de esta
-        web se han creado para el proyecto PádelComunidad 2.0 del
-        módulo Diseño de Interfaces Web.
-      </p>
-
-      <p>
-        Los recursos gráficos que se incorporen posteriormente se
-        identificarán junto con su origen, autor y licencia en el
-        registro de licencias del proyecto.
-      </p>
-    </section>
-
-    <!-- Limita la responsabilidad dentro del contexto ficticio. -->
-    <section class="lectura__seccion">
-      <h2>Responsabilidad</h2>
-
-      <p>
-        La Comunidad de Propietarios Residencial Los Almendros y sus
-        datos son ficticios. No existe responsabilidad por reservas,
-        pagos, interrupciones o daños derivados del uso de este
-        prototipo académico.
-      </p>
-
-      <p>
-        El portal puede contener información provisional mientras se
-        completan las distintas fases del proyecto.
-      </p>
-    </section>
-
-    <!-- Indica cómo contactar con el titular ficticio. -->
-    <section class="lectura__seccion">
-      <h2>Contacto</h2>
-
-      <p>
-        Para cualquier consulta relacionada con este proyecto puede
-        utilizarse el correo ficticio
-        <a href="mailto:administracion@losalmendros.example">
-          administracion@losalmendros.example
-        </a>.
-      </p>
-    </section>
-
-    <!-- Indica el marco aplicable al aviso legal. -->
-    <section class="lectura__seccion">
-      <h2>Legislación aplicable</h2>
-
-      <p>
-        Este aviso se ha estructurado tomando como referencia las
-        obligaciones de información aplicables a los servicios de la
-        sociedad de la información. Al tratarse de un proyecto
-        académico, toda la información identificativa es ficticia.
-      </p>
-    </section>
-    </div>
-  </main>
-
-  <!-- Pie común con los datos LSSI ficticios del Caso 07. -->
-  <footer class="pie">
-    <div class="pie__interior contenedor">
-      <!-- Datos del titular ficticio del portal. -->
-      <address class="pie__datos">
-        Comunidad de Propietarios Residencial Los Almendros ·
-        CIF H-00000007<br>
-        Paseo de Los Almendros, 4 ·
-        00000 Localidad Ficticia<br>
-
-        <a href="mailto:administracion@losalmendros.example">
-          administracion@losalmendros.example
-        </a>
-      </address>
-
-      <!-- Navegación legal común del portal. -->
-      <nav aria-label="Legal">
-        <ul class="pie__enlaces">
-          <li>
-            <a href="aviso-legal.html" aria-current="page">
-              Aviso legal
-            </a>
-          </li>
-
-          <li>
-            <a href="privacidad.html">
-              Privacidad
-            </a>
-          </li>
-
-          <li>
-            <a href="normas.html">
-              Normas de uso
-            </a>
-          </li>
-          <li>
-            <a href="incidencias.html">Incidencias</a>
-          </li>
-        </ul>
+      <nav class="lectura__indice" aria-label="Índice del aviso legal">
+        <ol>
+          <li><a href="#apartado-1">Datos del titular</a></li>
+          <li><a href="#apartado-2">Objeto del portal</a></li>
+          <li><a href="#apartado-3">Condiciones de uso</a></li>
+          <li><a href="#apartado-4">Propiedad intelectual</a></li>
+          <li><a href="#apartado-5">Responsabilidad</a></li>
+          <li><a href="#apartado-6">Legislación aplicable</a></li>
+        </ol>
       </nav>
 
-      <!-- Identifica la web como proyecto académico ficticio. -->
-      <p class="pie__nota">
-        <small>
-          Proyecto académico ficticio · DIW 0615 · 2.º DAW
-        </small>
-      </p>
+      <div class="lectura__cuerpo">
+        <section class="lectura__seccion" aria-labelledby="apartado-1">
+          <h2 id="apartado-1">Datos del titular</h2>
+          <p>Información del titular del sitio según el artículo 10 de la Ley 34/2002 (LSSI).</p>
+          <dl>
+            <div><dt>Razón social</dt><dd>Comunidad de Propietarios Residencial Los Almendros</dd></div>
+            <div><dt>CIF ficticio</dt><dd>H-00000007</dd></div>
+            <div><dt>Domicilio ficticio</dt><dd>Paseo de Los Almendros, 4 · 00000 Localidad Ficticia</dd></div>
+            <div><dt>Correo de contacto</dt><dd><a href="mailto:administracion@losalmendros.example">administracion@losalmendros.example</a></dd></div>
+          </dl>
+        </section>
+
+        <section class="lectura__seccion" aria-labelledby="apartado-2">
+          <h2 id="apartado-2">Objeto del portal</h2>
+          <p>El portal permite consultar la disponibilidad de las pistas Central y Norte, reservar turnos de 60 minutos, comunicar la participación de invitados no residentes y consultar las reservas propias.</p>
+          <p>El servicio es un ejercicio académico y no permite realizar reservas ni pagos reales.</p>
+        </section>
+
+        <section class="lectura__seccion" aria-labelledby="apartado-3">
+          <h2 id="apartado-3">Condiciones de uso</h2>
+          <p>El acceso al portal implica utilizar la información y los formularios de forma responsable y no intentar alterar el funcionamiento del sistema.</p>
+          <p>Las condiciones de uso de las pistas se describen en las <a href="normas.html">normas de uso</a>.</p>
+        </section>
+
+        <section class="lectura__seccion" aria-labelledby="apartado-4">
+          <h2 id="apartado-4">Propiedad intelectual</h2>
+          <p>El diseño, la estructura, los textos y los componentes de esta web se han creado para el proyecto PádelComunidad 2.0 del módulo Diseño de Interfaces Web.</p>
+          <p>Los recursos gráficos que se incorporen se identificarán con su origen, autor y licencia en el registro de licencias del proyecto.</p>
+        </section>
+
+        <section class="lectura__seccion" aria-labelledby="apartado-5">
+          <h2 id="apartado-5">Responsabilidad</h2>
+          <p>La comunidad y todos sus datos son ficticios. No existe responsabilidad por reservas, pagos, interrupciones o daños derivados del uso de este prototipo académico.</p>
+          <p>El portal puede contener información provisional mientras se completan las fases del proyecto.</p>
+        </section>
+
+        <section class="lectura__seccion" aria-labelledby="apartado-6">
+          <h2 id="apartado-6">Legislación aplicable</h2>
+          <p>Este aviso se ha estructurado tomando como referencia las obligaciones de información aplicables a los servicios de la sociedad de la información. Al tratarse de un proyecto académico, toda la información identificativa es ficticia.</p>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="pie">
+    <div class="pie__interior contenedor">
+      <address class="pie__datos">
+        Comunidad de Propietarios Residencial Los Almendros · CIF H-00000007<br>
+        Paseo de Los Almendros, 4 · 00000 Localidad Ficticia<br>
+        <a href="mailto:administracion@losalmendros.example">administracion@losalmendros.example</a>
+      </address>
+      <nav aria-label="Legal">
+        <ul class="pie__enlaces">
+          <li><a href="aviso-legal.html">Aviso legal</a></li>
+          <li><a href="privacidad.html">Privacidad</a></li>
+          <li><a href="normas.html">Normas de uso</a></li>
+          <li><a href="incidencias.html">Incidencias</a></li>
+        </ul>
+      </nav>
+      <p class="pie__nota"><small>Proyecto académico ficticio · DIW 0615 · 2.º DAW</small></p>
     </div>
   </footer>
 </body>
