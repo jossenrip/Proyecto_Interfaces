@@ -1,3 +1,4 @@
+
 # PádelComunidad 2.0 · Plantilla de partida
 
 Proyecto integrador de **Diseño de Interfaces Web (0615) · 2.º DAW**.
@@ -45,7 +46,6 @@ docs/                  Ficha de caso, decisiones de diseño, registro de licenci
 
 - **Contraste**: Sass detiene la compilación si un par de `$pares-contraste` no llega al mínimo, en tema claro u oscuro.
 - **Stylelint**: hexadecimales solo en `_tokens.scss`, especificidad máxima (0,2,0), nada de IDs ni `!important`, BEM, anidado ≤ 3, prohibido `@import`.
-- **Mobile-First**: prohibido utilizar `max-width` en las media queries. Los breakpoints se aplican mediante el mixin `desde()`.
 
 ## Ruta A · Vengo de Figma
 
@@ -56,32 +56,51 @@ docs/                  Ficha de caso, decisiones de diseño, registro de licenci
 
 ## Commits
 
-Un commit por cada paso indicado en el enunciado.
-Antes de realizar cada commit se ejecuta `npm run check`.
+Un commit al final de cada sesión: `S01: tokens de color del caso 07`.
 
 ## Mediciones de `<main>`
 
-Mediciones iniciales de la Fase 3, anteriores a las correcciones del layout.
+He realizado las mediciones de las páginas Turnos y Confirmar reserva utilizando las herramientas de desarrollo del navegador, con tres tamaños de viewport diferentes y sin realizar scroll.
+
+El objetivo es que `<main>` ocupe entre el 50 % y el 85 % de la superficie visible.
 
 | Página | Viewport | Porcentaje | Captura |
 | --- | --- | --- | --- |
-| Turnos | 390 × 844 | 85,1 % | [index-390.png](docs/medidas/index-390.png) |
-| Turnos | 768 × 1024 | 88,6 % | [index-768.png](docs/medidas/index-768.png) |
+| Turnos | 390 × 844 | 81,3 % | [index-390.png](docs/medidas/index-390.png) |
+| Turnos | 768 × 1024 | 80,9 % | [index-768.png](docs/medidas/index-768.png) |
 | Turnos | 1440 × 900 | 76,2 % | [index-1440.png](docs/medidas/index-1440.png) |
-| Confirmar reserva | 390 × 844 | 85,1 % | [reservas-390.png](docs/medidas/reservas-390.png) |
-| Confirmar reserva | 768 × 1024 | 88,6 % | [reservas-768.png](docs/medidas/reservas-768.png) |
-| Confirmar reserva | 1440 × 900 | 72,2 % | [reservas-1440.png](docs/medidas/reservas-1440.png) |
+| Confirmar reserva | 390 × 844 | 81,3 % | [reservas-390.png](docs/medidas/reservas-390.png) |
+| Confirmar reserva | 768 × 1024 | 80,9 % | [reservas-768.png](docs/medidas/reservas-768.png) |
+| Confirmar reserva | 1440 × 900 | 72,3 % | [reservas-1440.png](docs/medidas/reservas-1440.png) |
+
+**Resultado:** las seis mediciones cumplen el rango establecido.
 
 ### Corrección aplicada
 
-Las primeras mediciones daban 85,1 % a 390 px y 88,6 % a 768 px, superando el límite del 85 % establecido en el enunciado.
+Las primeras mediciones daban un 85,1 % a 390 px y un 88,6 % a 768 px, superando el límite máximo permitido.
 
-Para corregirlo, se ha aumentado el margen lateral en móvil mediante el token `--espacio-m` y se ha adelantado el margen ancho al breakpoint `md` en lugar de `lg`.
+Para solucionarlo, he modificado la clase `.contenedor` en `scss/layout/_contenedor.scss`, aumentando el margen lateral en móvil mediante `--espacio-m` y adelantando el margen ancho al breakpoint `md` en lugar de `lg`.
 
-Las seis mediciones y sus capturas se actualizarán después de finalizar las correcciones del layout.
+| Viewport | Antes | Después | Reducción |
+| --- | --- | --- | --- |
+| 390 × 844 | 85,1 % | 81,3 % | 3,8 puntos porcentuales |
+| 768 × 1024 | 88,6 % | 80,9 % | 7,7 puntos porcentuales |
 
-### Nota sobre la barra fija
+Con estos cambios he conseguido que el contenido principal disponga de más espacio lateral sin modificar el procedimiento de medición ni perjudicar los resultados en escritorio.
 
-La barra de navegación inferior puede ocultar parte de `<main>` en dispositivos móviles. El script de medición oficial no descuenta esta superficie.
+### Nota sobre la barra inferior fija
 
-El porcentaje realmente visible se calculará nuevamente a 390 × 844 px después de realizar las mediciones definitivas.
+A 390 × 844 px, la barra de navegación inferior tiene una altura de 61 px.
+
+El script original calcula la superficie de `<main>` dentro del viewport, pero no tiene en cuenta si otro elemento fijo se superpone sobre ella.
+
+Para obtener una medición más precisa, he calculado la intersección entre `<main>` y la barra de navegación, descontando únicamente la superficie que queda cubierta.
+
+| Página | Medición original | Medición descontando la barra |
+| --- | --- | --- |
+| Turnos | 81,3 % | 81,3 % |
+| Confirmar reserva | 81,3 % | 74,9 % |
+
+En Turnos, el cálculo complementario no ha detectado superficie superpuesta. En Confirmar reserva, el porcentaje se reduce en 6,4 puntos porcentuales.
+
+Ambos resultados siguen estando dentro del rango establecido. Esta comprobación permite distinguir entre la superficie geométrica de `<main>` y la superficie que realmente queda visible para el usuario.

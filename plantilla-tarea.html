@@ -1,29 +1,27 @@
+
 <!doctype html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <!-- Título provisional que se sustituirá en cada página de lectura. -->
-  <title>[Nombre de la página] · Pádel Residencial Los Almendros</title>
+  <!-- Título provisional de la página de tarea. -->
+  <title>[Nombre de la tarea] · Pádel Residencial Los Almendros</title>
 
-  <!-- Hoja de estilos generada a partir de los archivos SCSS. -->
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 
 <body class="pagina">
-  <!-- Permite llegar directamente al contenido usando el teclado. -->
+  <!-- Enlace de accesibilidad para saltar al contenido. -->
   <a class="salto" href="#contenido">Saltar al contenido</a>
 
-  <!-- Cabecera común para todas las páginas del portal. -->
+  <!-- Cabecera común del portal. -->
   <header class="cabecera">
     <div class="cabecera__interior contenedor">
-      <!-- La marca enlaza con la página principal de turnos. -->
       <a class="cabecera__marca" href="index.html">
         Pádel Residencial Los Almendros
       </a>
 
-      <!-- Navegación principal común del portal. -->
       <nav class="menu" aria-label="Principal">
         <ul class="menu__lista">
           <li>
@@ -42,38 +40,46 @@
     </div>
   </header>
 
-  <!-- Contenido de lectura, como normas o información legal. -->
-  <main id="contenido" class="lectura contenedor">
-    <h1>[Nombre de la página]</h1>
+  <!-- Contenido principal de la página de tarea. -->
+  <main id="contenido" class="contenedor">
+    <h1>[Nombre de la tarea]</h1>
 
-    <!-- Introducción provisional de la página. -->
-    <p>
-      [Introducción al contenido de la página de lectura]
-    </p>
+    <p>[Instrucciones para realizar la tarea]</p>
 
-    <!-- Primer bloque provisional de información. -->
-    <section class="lectura__seccion">
-      <h2>[Título de la primera sección]</h2>
+    <!-- Formulario reutilizable para las páginas de tarea. -->
+    <form action="plantilla-tarea.html" method="get">
 
-      <p>
-        [Contenido de la primera sección]
-      </p>
-    </section>
+      <fieldset>
+        <legend>[Primer grupo de campos]</legend>
 
-    <!-- Segundo bloque provisional de información. -->
-    <section class="lectura__seccion">
-      <h2>[Título de la segunda sección]</h2>
+        <label for="campo">[Nombre del campo]</label>
+        <input id="campo" name="campo" type="text" required>
+      </fieldset>
 
-      <p>
-        [Contenido de la segunda sección]
-      </p>
-    </section>
+      <fieldset>
+        <legend>[Segundo grupo de campos]</legend>
+
+        <label for="descripcion">[Descripción]</label>
+        <textarea
+          id="descripcion"
+          name="descripcion"
+          rows="5"
+          required
+        ></textarea>
+      </fieldset>
+
+      <!-- Acción principal y enlace para cancelar. -->
+      <button class="boton" type="submit">
+        [Confirmar acción]
+      </button>
+
+      <a href="index.html">Cancelar y volver a los turnos</a>
+    </form>
   </main>
 
   <!-- Pie común con los datos LSSI ficticios del Caso 07. -->
   <footer class="pie">
     <div class="pie__interior contenedor">
-      <!-- Datos del titular ficticio del portal. -->
       <address class="pie__datos">
         Comunidad de Propietarios Residencial Los Almendros ·
         CIF H-00000007<br>
@@ -84,22 +90,15 @@
         </a>
       </address>
 
-      <!-- Navegación legal común de las siete páginas. -->
       <nav aria-label="Legal">
         <ul class="pie__enlaces">
-          <li>
-            <a href="aviso-legal.html">Aviso legal</a>
-          </li>
-          <li>
-            <a href="privacidad.html">Privacidad</a>
-          </li>
-          <li>
-            <a href="normas.html">Normas de uso</a>
-          </li>
+          <li><a href="aviso-legal.html">Aviso legal</a></li>
+          <li><a href="privacidad.html">Privacidad</a></li>
+          <li><a href="normas.html">Normas de uso</a></li>
+          <li><a href="incidencias.html">Incidencias</a></li>
         </ul>
       </nav>
 
-      <!-- Identifica los datos como parte de un proyecto académico. -->
       <p class="pie__nota">
         <small>
           Proyecto académico ficticio · DIW 0615 · 2.º DAW

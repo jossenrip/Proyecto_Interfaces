@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="es">
 <head>
@@ -6,12 +7,14 @@
   <title>Incidencias · Pádel Residencial Los Almendros</title>
   <link rel="stylesheet" href="css/estilos.css">
 </head>
+
 <body class="pagina">
   <a class="salto" href="#contenido">Saltar al contenido</a>
 
   <header class="cabecera">
     <div class="cabecera__interior contenedor">
       <a class="cabecera__marca" href="index.html">Pádel Residencial Los Almendros</a>
+
       <nav class="menu" aria-label="Principal">
         <ul class="menu__lista">
           <li><a class="menu__enlace" href="index.html">Turnos</a></li>
@@ -26,46 +29,83 @@
     <h1>Comunicar una incidencia</h1>
 
     <form action="incidencias.html" method="get">
+
+      <!-- Selección del tipo de incidencia. -->
       <fieldset>
         <legend>Tipo de incidencia</legend>
-        <label><input type="radio" name="tipo" value="estado" required> Estado de la pista</label>
-        <label><input type="radio" name="tipo" value="iluminacion"> Iluminación o acceso</label>
-        <label><input type="radio" name="tipo" value="reserva"> Reserva o pago</label>
-        <label><input type="radio" name="tipo" value="convivencia"> Queja de convivencia</label>
-        <button class="boton boton--incidencia" type="button">Incidencia urgente</button>
+
+        <label>
+          <input type="radio" name="tipo" value="estado" required>
+          Estado de la pista
+        </label>
+
+        <label>
+          <input type="radio" name="tipo" value="iluminacion">
+          Iluminación o acceso
+        </label>
+
+        <label>
+          <input type="radio" name="tipo" value="reserva">
+          Reserva o pago
+        </label>
+
+        <label>
+          <input type="radio" name="tipo" value="convivencia">
+          Queja de convivencia
+        </label>
+
+        <button class="boton boton--incidencia" type="button">
+          Incidencia urgente
+        </button>
       </fieldset>
 
+      <!-- Datos relacionados con la incidencia. -->
       <fieldset>
-        <legend for="pista">Pista afectada</legend>
+        <legend>Datos de la incidencia</legend>
+
+        <label for="pista">Pista afectada</label>
+
         <select id="pista" name="pista" required>
           <option value="">Selecciona una pista</option>
           <option value="central">Central</option>
           <option value="norte">Norte</option>
         </select>
-      </fieldset>
 
-      <fieldset>
-        <legend for="fecha">Fecha de la incidencia</legend>
+        <label for="fecha">Fecha de la incidencia</label>
         <input id="fecha" name="fecha" type="date" required>
+
+        <label for="descripcion">Descripción</label>
+        <textarea
+          id="descripcion"
+          name="descripcion"
+          rows="5"
+          required
+        ></textarea>
       </fieldset>
 
+      <!-- Datos de contacto para responder a la incidencia. -->
       <fieldset>
-        <legend for="descripcion">Descripción</legend>
-        <textarea id="descripcion" name="descripcion" rows="5" required></textarea>
+        <legend>Datos de contacto</legend>
+
+        <label for="correo">Correo para la respuesta</label>
+
+        <input
+          id="correo"
+          name="correo"
+          type="email"
+          autocomplete="email"
+          required
+        >
       </fieldset>
 
+      <!-- Confirmación de lectura de la información de privacidad. -->
       <fieldset>
-        <legend for="correo">Correo para la respuesta</legend>
-        <input id="correo" name="correo" type="email" autocomplete="email" required>
+        <legend>Privacidad</legend>
 
-        <legend>Descripción</legend>
-        <textarea></textarea>
-      </fieldset>
-
-      <fieldset>
         <label>
           <input type="checkbox" name="privacidad" required>
-          He leído la <a href="privacidad.html">información sobre privacidad</a>
+          He leído la
+          <a href="privacidad.html">información sobre privacidad</a>
         </label>
       </fieldset>
 
@@ -80,15 +120,21 @@
         Paseo de Los Almendros, 4 · 00000 Localidad Ficticia<br>
         <a href="mailto:administracion@losalmendros.example">administracion@losalmendros.example</a>
       </address>
+
       <nav aria-label="Legal">
         <ul class="pie__enlaces">
           <li><a href="aviso-legal.html">Aviso legal</a></li>
           <li><a href="privacidad.html">Privacidad</a></li>
           <li><a href="normas.html">Normas de uso</a></li>
-          <li><a href="incidencias.html">Incidencias</a></li>
+          <li>
+            <a href="incidencias.html" aria-current="page">Incidencias</a>
+          </li>
         </ul>
       </nav>
-      <p class="pie__nota"><small>Proyecto académico ficticio · DIW 0615 · 2.º DAW</small></p>
+
+      <p class="pie__nota">
+        <small>Proyecto académico ficticio · DIW 0615 · 2.º DAW</small>
+      </p>
     </div>
   </footer>
 </body>
