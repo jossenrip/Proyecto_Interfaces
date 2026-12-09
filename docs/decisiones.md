@@ -150,3 +150,128 @@ El espacio útil es prácticamente el mismo, así que arriba no se gana nada. En
 - **Ergonomía:** los enlaces quedan lejos del pulgar.
 - **Accesibilidad:** un menú desplegable oculta la navegación detrás de un botón.
 - **Mantenimiento:** necesitaría JavaScript o un truco de CSS para el estado abierto y cerrado, y el proyecto no usa JavaScript.
+
+
+## 9. Decisiones por dispositivo
+
+### 9.1. Navegación adaptable
+
+He utilizado un único `<nav class="menu">` para todos los dispositivos.
+
+En móvil, la navegación se sitúa en una barra inferior fija mediante `position: fixed`. Desde el breakpoint `md` (768 px), el menú vuelve a la cabecera mediante `position: static`.
+
+#### Ergonomía
+
+En móvil, la barra inferior facilita el acceso a los enlaces con el pulgar y permite navegar sin tener que volver al inicio de la página.
+
+En escritorio, la navegación superior aprovecha el espacio horizontal disponible y mantiene una distribución familiar para el usuario.
+
+#### Accesibilidad y orden del foco
+
+El orden del HTML no cambia según el dispositivo.
+
+Al pulsar Tab, el foco pasa desde la marca al menú y posteriormente al contenido principal, aunque visualmente el menú esté situado en la parte inferior en móvil.
+
+Este desplazamiento visual puede resultar menos intuitivo, pero se mantiene un orden de navegación coherente con la estructura semántica del documento.
+
+No se utilizan valores positivos de `tabindex` para alterar artificialmente el orden del foco.
+
+El indicador de foco debe permanecer visible y el relleno inferior de `.pagina` evita que la barra tape el final del pie.
+
+#### Mantenimiento
+
+Al utilizar un único menú, no es necesario duplicar enlaces ni mantener dos estructuras HTML diferentes.
+
+La adaptación se realiza exclusivamente mediante CSS y el mixin `desde("md")`.
+
+### 9.2. Distribución del formulario y resumen de reserva
+
+En móvil, Confirmar reserva utiliza una única columna, mostrando primero el resumen y después el formulario.
+
+De esta forma, el usuario puede comprobar la pista, el horario y los datos de la reserva antes de continuar.
+
+Desde el breakpoint `lg` (1024 px), la distribución pasa a dos columnas:
+
+- Formulario a la izquierda.
+- Resumen de la reserva a la derecha.
+
+El resumen utiliza `position: sticky` para permanecer visible durante el desplazamiento por el formulario, siempre dentro de los límites de su contenedor.
+
+Esta distribución permite consultar los datos de la reserva sin tener que desplazarse continuamente hacia el principio de la página.
+
+El orden del HTML permanece igual en todos los dispositivos. La reorganización visual se realiza mediante CSS Grid.
+
+### 9.3. Rejilla adaptable de turnos
+
+La lista de turnos utiliza CSS Grid con la siguiente declaración:
+
+```scss
+grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+```
+
+Cada función tiene una finalidad:
+
+- `repeat()`: permite repetir automáticamente las columnas.
+- `auto-fill`: genera tantas columnas como permita el espacio disponible.
+- `minmax()`: establece el tamaño mínimo y máximo de cada columna.
+- `min(100%, 14rem)`: evita que el tamaño mínimo supere el ancho disponible.
+- `1fr`: distribuye proporcionalmente el espacio restante.
+
+La cantidad de columnas depende del ancho real del contenedor, del tamaño de letra y de la separación entre tarjetas, no de un número fijo de columnas asociado a cada dispositivo.
+
+El uso de `min()` evita que el mínimo de 14 rem provoque un desbordamiento de la rejilla cuando se reduce el ancho disponible o se amplía el tamaño del texto.
+
+Esta solución reduce la cantidad de código y facilita el mantenimiento, ya que no necesita breakpoints específicos para la rejilla.
+
+### 9.4. Páginas de lectura
+
+Las páginas de lectura mantienen una distribución vertical en móvil para facilitar la lectura en pantallas estrechas.
+
+Desde `lg`, el índice pasa a una columna lateral, aprovechando el espacio disponible en escritorio y facilitando el acceso a los distintos apartados.
+
+La adaptación se realiza mediante CSS Grid, conservando el contenido y la estructura semántica del HTML.
+
+### 9.5. Alternativas de navegación
+
+Se han considerado dos alternativas para la navegación en móvil:
+
+| Criterio | Barra inferior fija | Menú superior |
+| --- | --- | --- |
+| Ergonomía | Accesible con el pulgar | Requiere alcanzar la parte superior |
+| Acceso a los enlaces | Disponible durante el desplazamiento | Puede requerir volver al inicio |
+| Accesibilidad | Enlaces visibles sin abrir un desplegable | Los enlaces también pueden mantenerse visibles |
+| Mantenimiento | Un único nav adaptable | Un único nav si se conserva la misma estructura |
+| Espacio disponible | Puede superponerse al contenido | Ocupa espacio en la cabecera |
+
+También se ha considerado un menú desplegable, pero añadiría una interacción adicional para acceder a los enlaces y obligaría a gestionar su estado abierto y cerrado.
+
+La solución elegida es la barra inferior fija en móvil y la navegación superior desde `md`, priorizando la ergonomía, el acceso directo a los enlaces y el mantenimiento de una única estructura HTML.
+
+### 9.6. Mediciones del contenido principal
+
+Las mediciones realizadas después de corregir los márgenes del contenedor son:
+
+| Página | 390 × 844 | 768 × 1024 | 1440 × 900 |
+| --- | --- | --- | --- |
+| Turnos | 81,3 % | 80,9 % | 76,2 % |
+| Confirmar reserva | 81,3 % | 80,9 % | 72,3 % |
+
+Las seis mediciones cumplen el rango del 50 % al 85 %.
+
+A 390 px, la barra inferior tiene una altura de 61 px. Al descontar la superficie superpuesta, se obtiene un 81,3 % en Turnos y un 74,9 % en Confirmar reserva.
+
+Las capturas y el procedimiento de medición están documentados en el [README](../README.md).
+
+### 9.7. Estrategia Mobile-First
+
+El diseño parte de los dispositivos móviles y añade adaptaciones conforme aumenta el espacio disponible.
+
+Se utilizan los breakpoints definidos en la plantilla:
+
+- `md`: 768 px.
+- `lg`: 1024 px.
+- `xl`: 1440 px.
+
+Los breakpoints se aplican mediante el mixin `desde()`, evitando escribir media queries manualmente y manteniendo centralizados los tamaños de referencia.
+
+La organización mediante Sass, BEM, Custom Properties y capas de cascada permite adaptar el diseño sin duplicar innecesariamente las reglas.
