@@ -1,0 +1,111 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Título que se adaptará a cada página de lectura. -->
+  <title>[Nombre de la página] · Pádel Residencial Los Almendros</title>
+
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body class="pagina">
+  <!-- Enlace de accesibilidad para saltar al contenido. -->
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+
+  <!-- Cabecera común del portal. -->
+  <header class="cabecera">
+    <div class="cabecera__interior contenedor">
+      <a class="cabecera__marca" href="index.html">
+        Pádel Residencial Los Almendros
+      </a>
+
+      <nav class="menu" aria-label="Principal">
+        <ul class="menu__lista">
+          <li>
+            <a class="menu__enlace" href="index.html">Turnos</a>
+          </li>
+          <li>
+            <a class="menu__enlace" href="mis-turnos.html">Mis turnos</a>
+          </li>
+          <li>
+            <a class="menu__enlace" href="normas.html">Normas</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contenido principal de la página de lectura. -->
+  <main id="contenido" class="contenedor">
+    <article class="lectura">
+
+      <!-- El título ocupa todo el ancho de la rejilla. -->
+      <h1 class="lectura__titulo">[Nombre de la página]</h1>
+
+      <p>[Introducción al contenido de la página de lectura]</p>
+
+      <!-- Índice superior en móvil y lateral desde lg. -->
+      <nav class="lectura__indice" aria-label="Índice de contenidos">
+        <ol>
+          <li><a href="#apartado-1">[Primer apartado]</a></li>
+          <li><a href="#apartado-2">[Segundo apartado]</a></li>
+          <li><a href="#apartado-3">[Tercer apartado]</a></li>
+        </ol>
+      </nav>
+
+      <!-- Agrupación de las secciones de lectura. -->
+      <div class="lectura__cuerpo">
+
+        <section class="lectura__seccion" aria-labelledby="apartado-1">
+          <h2 id="apartado-1">[Primer apartado]</h2>
+
+          <p>[Contenido del primer apartado]</p>
+        </section>
+
+        <section class="lectura__seccion" aria-labelledby="apartado-2">
+          <h2 id="apartado-2">[Segundo apartado]</h2>
+
+          <p>[Contenido del segundo apartado]</p>
+        </section>
+
+        <section class="lectura__seccion" aria-labelledby="apartado-3">
+          <h2 id="apartado-3">[Tercer apartado]</h2>
+
+          <p>[Contenido del tercer apartado]</p>
+        </section>
+
+      </div>
+    </article>
+  </main>
+
+  <!-- Pie común con los datos legales ficticios. -->
+  <footer class="pie">
+    <div class="pie__interior contenedor">
+      <address class="pie__datos">
+        Comunidad de Propietarios Residencial Los Almendros ·
+        CIF H-00000007<br>
+        Paseo de Los Almendros, 4 · 00000 Localidad Ficticia<br>
+        <a href="mailto:administracion@losalmendros.example">
+          administracion@losalmendros.example
+        </a>
+      </address>
+
+      <nav aria-label="Legal">
+        <ul class="pie__enlaces">
+          <li><a href="aviso-legal.html">Aviso legal</a></li>
+          <li><a href="privacidad.html">Privacidad</a></li>
+          <li><a href="normas.html">Normas de uso</a></li>
+          <li><a href="incidencias.html">Incidencias</a></li>
+        </ul>
+      </nav>
+
+      <p class="pie__nota">
+        <small>Proyecto académico ficticio · DIW 0615 · 2.º DAW</small>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

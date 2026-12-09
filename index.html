@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="es">
 <head>
@@ -103,83 +104,84 @@
         </label>
       </fieldset>
 
-      <!-- Tarjetas de turno reutilizadas desde la Fase 1. -->
-      <fieldset class="turnos__grupo">
+      <!-- Tarjetas de turno organizadas en una rejilla responsive. -->
+      <fieldset class="turnos turnos__grupo">
         <legend>Selecciona un turno</legend>
-         <div class="turnos__lista">
-        <!-- Turno disponible. -->
-        <label class="turno">
-          <input
-            class="turno__control"
-            type="radio"
-            name="turno"
-            value="0800"
-            required
-          >
 
-          <span class="turno__hora">
-            08:00 – 09:00
-          </span>
+        <div class="turnos__lista">
+          <!-- Turno disponible. -->
+          <label class="turno">
+            <input
+              class="turno__control"
+              type="radio"
+              name="turno"
+              value="0800"
+              required
+            >
 
-          <span class="turno__estado">
-            Disponible · Pista Central
-          </span>
-        </label>
+            <span class="turno__hora">
+              08:00 – 09:00
+            </span>
 
-        <!-- Turno ocupado y no seleccionable. -->
-        <label class="turno">
-          <input
-            class="turno__control"
-            type="radio"
-            name="turno"
-            value="0900"
-            disabled
-          >
+            <span class="turno__estado">
+              Disponible · Pista Central
+            </span>
+          </label>
 
-          <span class="turno__hora">
-            09:00 – 10:00
-          </span>
+          <!-- Turno ocupado y no seleccionable. -->
+          <label class="turno">
+            <input
+              class="turno__control"
+              type="radio"
+              name="turno"
+              value="0900"
+              disabled
+            >
 
-          <span class="turno__estado">
-            Ocupado
-          </span>
-        </label>
+            <span class="turno__hora">
+              09:00 – 10:00
+            </span>
 
-        <!-- Segundo turno disponible. -->
-        <label class="turno">
-          <input
-            class="turno__control"
-            type="radio"
-            name="turno"
-            value="1000"
-          >
+            <span class="turno__estado">
+              Ocupado
+            </span>
+          </label>
 
-          <span class="turno__hora">
-            10:00 – 11:00
-          </span>
+          <!-- Segundo turno disponible. -->
+          <label class="turno">
+            <input
+              class="turno__control"
+              type="radio"
+              name="turno"
+              value="1000"
+            >
 
-          <span class="turno__estado">
-            Disponible · Pista Central
-          </span>
-        </label>
+            <span class="turno__hora">
+              10:00 – 11:00
+            </span>
 
-        <!-- Tercer turno disponible. -->
-        <label class="turno">
-          <input
-            class="turno__control"
-            type="radio"
-            name="turno"
-            value="1800"
-          >
+            <span class="turno__estado">
+              Disponible · Pista Central
+            </span>
+          </label>
 
-          <span class="turno__hora">
-            18:00 – 19:00
-          </span>
+          <!-- Tercer turno disponible. -->
+          <label class="turno">
+            <input
+              class="turno__control"
+              type="radio"
+              name="turno"
+              value="1800"
+            >
 
-          <span class="turno__estado">
-            Disponible · Pista Central
-          </span>
-        </label>
+            <span class="turno__hora">
+              18:00 – 19:00
+            </span>
+
+            <span class="turno__estado">
+              Disponible · Pista Central
+            </span>
+          </label>
         </div>
       </fieldset>
 

@@ -238,10 +238,10 @@
 }
 @layer layout {
   .contenedor {
-    inline-size: min(100% - 2 * var(--espacio-s), 75rem);
+    inline-size: min(100% - 2 * var(--espacio-m), 75rem);
     margin-inline: auto;
   }
-  @media (min-width: 64em) {
+  @media (min-width: 48em) {
     .contenedor {
       inline-size: min(100% - 2 * var(--espacio-xl), 75rem);
     }
@@ -441,12 +441,16 @@
     display: grid;
     gap: var(--espacio-s);
     /*
-      minmax(min(100%, 14rem), 1fr): cada columna mide como mínimo 14rem,
-      pero min() impide que ese mínimo supere el 100 % del contenedor.
-      Si solo pusiéramos 14rem y el usuario ampliara el texto del navegador
-      al 200 %, 14rem serían 28 rem reales (más que una pantalla de móvil):
-      la columna no cabría y la página tendría scroll horizontal.
-      Con min(), en ese caso la columna se encoge al ancho disponible.
+      auto-fill crea tantas columnas como permita el espacio disponible.
+      minmax() establece el ancho mínimo y máximo de cada columna.
+      min(100%, 14rem) evita que el ancho mínimo supere el del contenedor.
+
+      Si el usuario aumenta el tamaño de fuente raíz al 200 %,
+      14rem pueden pasar de 224px a 448px. Sin min(), una columna
+      podría superar el ancho disponible y provocar scroll horizontal.
+
+      Con min(), la columna puede reducirse al ancho del contenedor.
+      El valor 1fr permite repartir el espacio sobrante entre las columnas.
     */
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
   }

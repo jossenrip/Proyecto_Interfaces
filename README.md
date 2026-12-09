@@ -45,6 +45,7 @@ docs/                  Ficha de caso, decisiones de diseño, registro de licenci
 
 - **Contraste**: Sass detiene la compilación si un par de `$pares-contraste` no llega al mínimo, en tema claro u oscuro.
 - **Stylelint**: hexadecimales solo en `_tokens.scss`, especificidad máxima (0,2,0), nada de IDs ni `!important`, BEM, anidado ≤ 3, prohibido `@import`.
+- **Mobile-First**: prohibido utilizar `max-width` en las media queries. Los breakpoints se aplican mediante el mixin `desde()`.
 
 ## Ruta A · Vengo de Figma
 
@@ -55,19 +56,32 @@ docs/                  Ficha de caso, decisiones de diseño, registro de licenci
 
 ## Commits
 
-Un commit al final de cada sesión: `S01: tokens de color del caso 07`.
+Un commit por cada paso indicado en el enunciado.
+Antes de realizar cada commit se ejecuta `npm run check`.
 
 ## Mediciones de `<main>`
+
+Mediciones iniciales de la Fase 3, anteriores a las correcciones del layout.
 
 | Página | Viewport | Porcentaje | Captura |
 | --- | --- | --- | --- |
 | Turnos | 390 × 844 | 85,1 % | [index-390.png](docs/medidas/index-390.png) |
 | Turnos | 768 × 1024 | 88,6 % | [index-768.png](docs/medidas/index-768.png) |
 | Turnos | 1440 × 900 | 76,2 % | [index-1440.png](docs/medidas/index-1440.png) |
-| Confirmar reserva | 390 × 844 | 85,1 % | [reserva-390.png](docs/medidas/reserva-390.png) |
-| Confirmar reserva | 768 × 1024 | 88,6 % | [reserva-768.png](docs/medidas/reserva-768.png) |
-| Confirmar reserva | 1440 × 900 | 72,2 % | [reserva-1440.png](docs/medidas/reserva-1440.png) |
+| Confirmar reserva | 390 × 844 | 85,1 % | [reservas-390.png](docs/medidas/reservas-390.png) |
+| Confirmar reserva | 768 × 1024 | 88,6 % | [reservas-768.png](docs/medidas/reservas-768.png) |
+| Confirmar reserva | 1440 × 900 | 72,2 % | [reservas-1440.png](docs/medidas/reservas-1440.png) |
 
-**Nota sobre la barra fija.** A 390 px la barra de navegación inferior mide 61 px y tapa la parte baja de `<main>`, pero el script la cuenta como visible. Si resto esos 61 px, el valor real a 390 × 844 baja de 81,3 % a 74,9 %, que sigue dentro del rango.
+### Corrección aplicada
 
-**Corrección aplicada.** Las primeras mediciones daban 85,1 % a 390 px y 88,6 % a 768 px (fuera de rango). Lo corregí en `.contenedor`: más margen lateral en móvil (`--espacio-m`) y margen ancho desde `md` en lugar de `lg`.
+Las primeras mediciones daban 85,1 % a 390 px y 88,6 % a 768 px, superando el límite del 85 % establecido en el enunciado.
+
+Para corregirlo, se ha aumentado el margen lateral en móvil mediante el token `--espacio-m` y se ha adelantado el margen ancho al breakpoint `md` en lugar de `lg`.
+
+Las seis mediciones y sus capturas se actualizarán después de finalizar las correcciones del layout.
+
+### Nota sobre la barra fija
+
+La barra de navegación inferior puede ocultar parte de `<main>` en dispositivos móviles. El script de medición oficial no descuenta esta superficie.
+
+El porcentaje realmente visible se calculará nuevamente a 390 × 844 px después de realizar las mediciones definitivas.
