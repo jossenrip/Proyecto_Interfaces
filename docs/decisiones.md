@@ -231,21 +231,52 @@ Desde `lg`, el índice pasa a una columna lateral, aprovechando el espacio dispo
 
 La adaptación se realiza mediante CSS Grid, conservando el contenido y la estructura semántica del HTML.
 
+
 ### 9.5. Alternativas de navegación
 
-Se han considerado dos alternativas para la navegación en móvil:
+Para decidir la distribución del menú en dispositivos móviles, he comparado dos alternativas sobre la página Normas, utilizando un viewport de 390 × 844 px.
 
-| Criterio | Barra inferior fija | Menú superior |
+Ambas alternativas utilizan la misma estructura HTML. Únicamente se modifica el posicionamiento mediante CSS.
+
+#### Alternativa A: barra inferior fija
+
+El menú permanece en la parte inferior de la pantalla, incluso cuando el usuario se desplaza por el contenido.
+
+- [Captura al inicio de la página](alternativas/menu-inferior.png).
+- [Captura después de hacer scroll](alternativas/menu-inferior-scroll.png).
+
+#### Alternativa B: menú superior no fijo
+
+El menú se sitúa en la cabecera y desaparece de la superficie visible cuando el usuario se desplaza suficientemente hacia abajo.
+
+Esta alternativa se ha simulado temporalmente mediante las herramientas de desarrollo de Chrome, sin modificar los archivos originales del proyecto.
+
+- [Captura al inicio de la página](alternativas/menu-superior.png).
+- [Captura después de hacer scroll](alternativas/menu-superior-scroll.png).
+
+#### Comparación de alternativas
+
+| Criterio | Barra inferior fija | Menú superior no fijo |
 | --- | --- | --- |
-| Ergonomía | Accesible con el pulgar | Requiere alcanzar la parte superior |
-| Acceso a los enlaces | Disponible durante el desplazamiento | Puede requerir volver al inicio |
-| Accesibilidad | Enlaces visibles sin abrir un desplegable | Los enlaces también pueden mantenerse visibles |
-| Mantenimiento | Un único nav adaptable | Un único nav si se conserva la misma estructura |
-| Espacio disponible | Puede superponerse al contenido | Ocupa espacio en la cabecera |
+| Ergonomía | Facilita el acceso con el pulgar | Requiere alcanzar la parte superior |
+| Navegación durante el scroll | Permanece visible | Desaparece de la pantalla |
+| Accesibilidad | Enlaces disponibles durante el desplazamiento | Puede requerir volver al inicio |
+| Orden del foco | Existe un salto visual entre cabecera y barra inferior | Coincide con la distribución visual |
+| Espacio disponible | Puede superponerse al contenido | No se superpone durante el desplazamiento |
+| Mantenimiento | Un único nav y adaptación mediante CSS | Un único nav y posicionamiento estático |
 
-También se ha considerado un menú desplegable, pero añadiría una interacción adicional para acceder a los enlaces y obligaría a gestionar su estado abierto y cerrado.
+#### Decisión final
 
-La solución elegida es la barra inferior fija en móvil y la navegación superior desde `md`, priorizando la ergonomía, el acceso directo a los enlaces y el mantenimiento de una única estructura HTML.
+He elegido la barra inferior fija para dispositivos móviles porque permite acceder a la navegación sin interrumpir la lectura ni regresar al principio de la página.
+
+Las capturas comparativas permiten comprobar la diferencia entre ambas alternativas durante el desplazamiento.
+
+Aunque la barra inferior presenta el inconveniente de ocupar parte de la superficie visible y provocar un salto visual en el orden del foco, se mantiene la estructura semántica del HTML y se reserva espacio inferior para evitar que tape el final del pie.
+
+Desde el breakpoint `md`, el menú vuelve a la cabecera, aprovechando el mayor espacio disponible.
+
+Esta solución ofrece un equilibrio entre ergonomía, accesibilidad y mantenimiento, sin duplicar elementos HTML ni necesitar JavaScript para gestionar la navegación.
+
 
 ### 9.6. Mediciones del contenido principal
 
@@ -275,3 +306,97 @@ Se utilizan los breakpoints definidos en la plantilla:
 Los breakpoints se aplican mediante el mixin `desde()`, evitando escribir media queries manualmente y manteniendo centralizados los tamaños de referencia.
 
 La organización mediante Sass, BEM, Custom Properties y capas de cascada permite adaptar el diseño sin duplicar innecesariamente las reglas.
+
+
+## Conflicto de cascada y especificidad
+
+Durante el desarrollo del diseño responsive he analizado la cascada CSS aplicada a la lista de navegación `.menu__lista`.
+
+### Reglas implicadas
+
+| Selector | Capa u origen | Especificidad | Propiedad |
+| --- | --- | --- | --- |
+| `ul` | User agent stylesheet | (0,0,1) | `display: block` |
+| `.menu__lista` | layout | (0,1,0) | `display: grid` |
+| `.menu__lista` desde md | layout | (0,1,0) | `display: flex` |
+
+### Cálculo de la especificidad
+
+- `ul`: una etiqueta HTML, especificidad (0,0,1).
+- `.menu__lista`: una clase CSS, especificidad (0,1,0).
+- `.menu__lista` desde md: una clase CSS, especificidad (0,1,0).
+
+Las media queries no incrementan la especificidad de los selectores.
+
+### Resolución del conflicto
+
+A 390 px, la declaración de la capa `layout` prevalece sobre el estilo predeterminado del navegador por la prioridad del origen de autor frente al origen del navegador.
+
+Desde el breakpoint `md`, las dos declaraciones de `.menu__lista` tienen la misma especificidad y pertenecen a la misma capa. La declaración posterior establece `display: flex`.
+
+La capa `layout` contiene las reglas responsables de la distribución responsive del menú.
+
+El conflicto se resuelve sin utilizar `!important`, selectores de ID ni aumentar innecesariamente la especificidad.
+
+### Resultados comprobados
+
+| Viewport | Display aplicado |
+| --- | --- |
+| 390 × 844 | grid |
+| 768 × 1024 | flex |
+
+### Evidencias
+
+- [Cascada del menú a 390 px](docs/cascada/conflicto-menu-390.png).
+- [Cascada del menú a 768 px](docs/cascada/conflicto-menu-768.png).
+
+Esta solución mantiene la estrategia Mobile-First y facilita el mantenimiento del código SCSS.
+
+
+### 9.8. Tipografía fluida en el componente de turnos
+
+Para adaptar el tamaño del texto a diferentes dispositivos, he utilizado el sistema de tipografía fluida de la plantilla basado en la función CSS `clamp()`.
+
+#### Implementación técnica
+
+En `scss/abstracts/_funciones.scss` se encuentra la función Sass `fluido()`, que genera automáticamente una expresión `clamp()` a partir de un tamaño mínimo, un tamaño máximo y dos anchos de viewport de referencia.
+
+Los anchos de referencia son 360 px para móvil y 1440 px para escritorio.
+
+En `scss/abstracts/_tokens.scss` se definen los valores de la escala tipográfica modular.
+
+El componente de turnos, situado en `scss/components/_turno.scss`, utiliza esta escala mediante una Custom Property:
+
+```scss
+.turno__hora {
+    font-size: var(--paso-1);
+    font-weight: 700;
+}
+```
+
+De esta forma, el horario de las tarjetas adapta progresivamente su tamaño sin necesidad de añadir breakpoints específicos.
+
+#### Mediciones realizadas
+
+He comprobado el tamaño real de la propiedad `font-size` mediante `getComputedStyle()` en la consola de Chrome.
+
+| Viewport | Tamaño del horario | Evidencia |
+| --- | --- | --- |
+| 390 × 844 | 19,2926 px | [Captura móvil](tipografia/tipografia-390.png) |
+| 768 × 1024 | 20,4493 px | [Captura tableta](tipografia/tipografia-768.png) |
+| 1440 × 900 | 22,5008 px | [Captura escritorio](tipografia/tipografia-1440.png) |
+
+Entre móvil y escritorio, el tamaño del horario aumenta aproximadamente un 16,63 %.
+
+#### Justificación de la decisión
+
+He elegido la tipografía fluida frente a la utilización de tamaños de letra diferentes mediante breakpoints por los siguientes motivos:
+
+- Adaptación progresiva: el tamaño cambia de forma continua según el ancho del viewport.
+- Legibilidad: el horario mantiene su importancia visual en diferentes dispositivos.
+- Accesibilidad: la combinación de unidades rem y vw permite tener en cuenta tanto el tamaño de letra de referencia como el ancho de la pantalla.
+- Mantenimiento: los tamaños se gestionan mediante tokens centralizados, evitando repetir declaraciones.
+- Coherencia: los componentes comparten una misma escala tipográfica.
+- Diseño responsive: no es necesario añadir media queries específicas para modificar el tamaño del horario.
+
+Las mediciones realizadas confirman que la tipografía fluida se aplica correctamente al componente de turnos.
