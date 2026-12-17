@@ -448,3 +448,141 @@ correspondiente a la opción seleccionada.
 | Tres invitados en escritorio | [Captura 05](docs/fase4/invitados/05-tres-invitados-escritorio.png) |
 | Reutilización en la guía | [Captura 06](docs/fase4/invitados/06-aviso-guia.png) |
 | Bucle Sass y CSS generado | [Captura 07](docs/fase4/invitados/07-bucle-for-css.png) |
+
+### Conflicto de cascada y especificidad n.º 2
+
+Durante el desarrollo del módulo condicional de invitados se han
+realizado dos experimentos controlados para comprobar la influencia
+de las capas CSS, la especificidad y el orden de declaración.
+
+Ambos conflictos se han provocado temporalmente y se han resuelto
+sin utilizar `!important` ni aumentar artificialmente la especificidad.
+
+#### Análisis de la especificidad
+
+La especificidad se expresa mediante la notación `(A,B,C)`:
+
+- A: selectores de identificador.
+- B: clases, atributos y pseudoclases.
+- C: selectores de tipo y pseudoelementos.
+
+| Selector | Especificidad |
+|---|---|
+| `.aviso` | `(0,1,0)` |
+| `.reserva__formulario .aviso__total` | `(0,2,0)` |
+| `.reserva__formulario:has(:where([name="invitados"][value="0"]:checked)) .aviso` | `(0,2,0)` |
+| `.reserva__formulario:has(:where([name="invitados"][value="3"]:checked)) .aviso__total--3` | `(0,2,0)` |
+| `.reserva__formulario:has([name="invitados"][value="3"]:checked) .aviso__total--3` | `(0,5,0)` |
+
+Sin utilizar `:where()`, el selector condicional tendría una
+especificidad de `(0,5,0)`:
+
+- `.reserva__formulario`: `(0,1,0)`.
+- `[name="invitados"]`: `(0,1,0)`.
+- `[value="3"]`: `(0,1,0)`.
+- `:checked`: `(0,1,0)`.
+- `.aviso__total--3`: `(0,1,0)`.
+
+La pseudoclase `:has()` adopta la especificidad del argumento
+más específico, mientras que `:where()` aporta siempre `(0,0,0)`.
+
+Por tanto, al utilizar `:has(:where(...))`, las únicas clases que
+aportan especificidad son `.reserva__formulario` y el elemento
+descendiente, obteniendo finalmente `(0,2,0)`.
+
+Esta decisión facilita el mantenimiento y permite controlar
+la cascada sin recurrir a selectores innecesariamente específicos.
+
+#### Experimento 1: conflicto entre capas
+
+**Problema**
+
+Se ha trasladado temporalmente a la capa `layout` la regla
+condicional que oculta el aviso cuando no hay invitados.
+
+Aunque esta regla tiene una especificidad de `(0,2,0)`, pierde
+frente a la declaración `display: grid` del selector `.aviso`,
+cuya especificidad es `(0,1,0)`.
+
+Esto ocurre porque la capa `components` tiene mayor prioridad
+que `layout` para las declaraciones normales.
+
+**Resultado incorrecto**
+
+Al seleccionar 0 invitados, el aviso de pago permanece visible.
+
+**Solución**
+
+Se ha devuelto la regla condicional a la capa `components`.
+
+Al pertenecer ambas declaraciones a la misma capa, prevalece
+la que tiene mayor especificidad y se aplica `display: none`.
+
+**Resultado correcto**
+
+Al seleccionar 0 invitados, el aviso desaparece.
+
+| Estado | Capa de la regla condicional | Resultado |
+|---|---|---|
+| Antes | `layout` | Aviso visible incorrectamente |
+| Después | `components` | Aviso oculto correctamente |
+
+**Evidencias**
+
+- [Conflicto entre capas](docs/fase4/cascada/01-conflicto-capas.png).
+- [Conflicto entre capas resuelto](docs/fase4/cascada/02-conflicto-capas-resuelto.png).
+
+#### Experimento 2: conflicto por orden de declaración
+
+**Problema**
+
+Se ha colocado temporalmente la regla general que oculta todos
+los importes después del bucle Sass `@for`.
+
+Tanto la regla general como las reglas condicionales generadas
+por el bucle pertenecen a la capa `components` y tienen una
+especificidad de `(0,2,0)`.
+
+Al coincidir la prioridad de las capas y la especificidad,
+prevalece la declaración situada en último lugar.
+
+**Resultado incorrecto**
+
+Al seleccionar 3 invitados, el aviso de pago aparece, pero
+el importe de 4,50 € permanece oculto.
+
+**Solución**
+
+Se ha restaurado el orden original, situando primero la regla
+general `display: none` y después las reglas condicionales
+generadas por el bucle `@for`, que aplican `display: inline`.
+
+**Resultado correcto**
+
+Solo se muestra el importe asociado al número de invitados
+seleccionado.
+
+| Estado | Última declaración aplicable | Resultado |
+|---|---|---|
+| Antes | `display: none` | Importe oculto incorrectamente |
+| Después | `display: inline` | Importe visible correctamente |
+
+**Evidencias**
+
+- [Conflicto por orden](docs/fase4/cascada/03-conflicto-orden.png).
+- [Conflicto por orden resuelto](docs/fase4/cascada/04-conflicto-orden-resuelto.png).
+
+#### Conclusión
+
+Los experimentos demuestran que, para las declaraciones normales
+de autor analizadas, la prioridad de las capas se resuelve antes
+que la especificidad y, cuando ambas coinciden, el orden de
+declaración determina la regla ganadora.
+
+El uso de `:where()`, las capas CSS y un orden de declaración
+coherente permite resolver los conflictos de forma mantenible,
+sin utilizar `!important`.
+
+Tras restaurar el código original, se ha comprobado el
+funcionamiento del módulo con 0, 1, 2 y 3 invitados, así como
+la reutilización del componente en `guia.html`.
