@@ -39,7 +39,7 @@ $primitivos: (
   "exito-700": #047857,
   "exito-950": #022c22,
 
-  // Alerta: solo para el botón de incidencia
+  // Alerta: botón de incidencia y estados de error.
   "alerta-200": #fecdca,
   "alerta-300": #fda29b,
   "alerta-700": #b42318,
@@ -69,6 +69,9 @@ $tema: (
 
   "incidencia": ("alerta-700", "alerta-300"),
   "incidencia-hover": ("alerta-800", "alerta-200"),
+
+  // Fase 4: mensajes y estados de error de los formularios.
+  "error": ("alerta-700", "alerta-300"),
 );
 
 // -------------------------------------------------------------
@@ -91,6 +94,10 @@ $pares-contraste: (
   ("foco", "fondo", 3),
   ("sobre-acento", "incidencia", 4.5),
   ("sobre-acento", "incidencia-hover", 4.5),
+
+  // Fase 4: contraste de los mensajes de error en ambos temas.
+  ("error", "fondo", 4.5),
+  ("error", "superficie", 4.5),
 );
 
 // -------------------------------------------------------------

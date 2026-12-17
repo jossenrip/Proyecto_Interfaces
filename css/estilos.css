@@ -17,6 +17,7 @@
     --color-foco: light-dark(#2256bb, #77a4f6);
     --color-incidencia: light-dark(#b42318, #fda29b);
     --color-incidencia-hover: light-dark(#912018, #fecdca);
+    --color-error: light-dark(#b42318, #fda29b);
     --paso-menos-1: clamp(0.8333rem, 0.8111rem + 0.099vw, 0.9rem);
     --paso-0: clamp(1rem, 0.9583rem + 0.185vw, 1.125rem);
     --paso-1: clamp(1.2rem, 1.1312rem + 0.306vw, 1.4063rem);
