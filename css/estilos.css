@@ -707,6 +707,7 @@
 }
 @layer components {
   .aviso {
+    display: grid;
     padding: var(--espacio-m);
     border: 2px solid var(--color-acento);
     border-radius: var(--radio-tarjeta);
@@ -733,6 +734,23 @@
   .aviso__concepto {
     font-family: var(--fuente-mono);
     overflow-wrap: anywhere;
+  }
+}
+@layer components {
+  .reserva__formulario:has(:where([name=invitados][value="0"]:checked)) .aviso {
+    display: none;
+  }
+  .reserva__formulario .aviso__total {
+    display: none;
+  }
+  .reserva__formulario:has(:where([name=invitados][value="1"]:checked)) .aviso__total--1 {
+    display: inline;
+  }
+  .reserva__formulario:has(:where([name=invitados][value="2"]:checked)) .aviso__total--2 {
+    display: inline;
+  }
+  .reserva__formulario:has(:where([name=invitados][value="3"]:checked)) .aviso__total--3 {
+    display: inline;
   }
 }
 @layer components {

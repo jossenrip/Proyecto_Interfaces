@@ -400,3 +400,51 @@ He elegido la tipografía fluida frente a la utilización de tamaños de letra d
 - Diseño responsive: no es necesario añadir media queries específicas para modificar el tamaño del horario.
 
 Las mediciones realizadas confirman que la tipografía fluida se aplica correctamente al componente de turnos.
+
+# Fase 4
+### Módulo condicional de invitados
+
+Se ha implementado un aviso de pago dinámico en `reservas.html`
+utilizando exclusivamente HTML, CSS y SCSS, sin JavaScript.
+
+La lógica condicional utiliza los selectores `:has()`, `:where()`
+y `:checked`, junto con la variable Sass `$invitados-max` y un
+bucle `@for` que genera las reglas correspondientes a cada importe.
+
+| Número de invitados | Aviso de pago | Importe |
+|---|---|---|
+| 0 | Oculto | — |
+| 1 | Visible | 1,50 € |
+| 2 | Visible | 3,00 € |
+| 3 | Visible | 4,50 € |
+
+Los selectores están limitados a `.reserva__formulario`, evitando
+que la lógica condicional afecte al componente reutilizado en
+`guia.html`.
+
+Las reglas pertenecen a la capa `components` y mantienen una
+especificidad de `(0,2,0)` gracias al uso de `:where()`.
+El orden de declaración permite mostrar únicamente el importe
+correspondiente a la opción seleccionada.
+
+#### Comprobaciones
+
+- Funcionamiento correcto a 390 × 844 px y 1440 × 900 px.
+- Actualización del importe al cambiar el número de invitados.
+- Ocultación del aviso cuando no hay invitados.
+- Navegación mediante teclado y foco visible.
+- Ausencia de desbordamientos y solapamientos.
+- Reutilización del componente sin efectos secundarios en la guía.
+- Compilación y validación correctas.
+
+#### Evidencias
+
+| Evidencia | Captura |
+|---|---|
+| Sin invitados | [Captura 01](docs/fase4/invitados/01-sin-invitados.png) |
+| Un invitado | [Captura 02](docs/fase4/invitados/02-un-invitado.png) |
+| Dos invitados | [Captura 03](docs/fase4/invitados/03-dos-invitados.png) |
+| Tres invitados | [Captura 04](docs/fase4/invitados/04-tres-invitados.png) |
+| Tres invitados en escritorio | [Captura 05](docs/fase4/invitados/05-tres-invitados-escritorio.png) |
+| Reutilización en la guía | [Captura 06](docs/fase4/invitados/06-aviso-guia.png) |
+| Bucle Sass y CSS generado | [Captura 07](docs/fase4/invitados/07-bucle-for-css.png) |

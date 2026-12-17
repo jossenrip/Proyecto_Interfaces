@@ -39,40 +39,55 @@
 
     <form class="reserva__formulario" action="justificante.html" method="get">
 
+      <!-- Fase 4: opciones de invitados vinculadas a sus importes. -->
       <fieldset class="invitados">
         <legend>¿Cuántos invitados no residentes participarán?</legend>
+
         <label class="invitados__opcion">
-          <input class="invitados__control" type="radio" name="invitados" value="0" checked>
-          0
+          <input class="invitados__control" type="radio" id="invitados-0" name="invitados" value="0" checked>
+          Ninguno
         </label>
+
         <label class="invitados__opcion">
-          <input class="invitados__control" type="radio" name="invitados" value="1">
+          <input class="invitados__control" type="radio" id="invitados-1" name="invitados" value="1">
           1
         </label>
+
         <label class="invitados__opcion">
-          <input class="invitados__control" type="radio" name="invitados" value="2">
+          <input class="invitados__control" type="radio" id="invitados-2" name="invitados" value="2">
           2
         </label>
+
         <label class="invitados__opcion">
-          <input class="invitados__control" type="radio" name="invitados" value="3">
+          <input class="invitados__control" type="radio" id="invitados-3" name="invitados" value="3">
           3
         </label>
       </fieldset>
 
+      <!-- Aviso condicional con los importes de la ficha del caso 07. -->
       <section class="aviso" aria-labelledby="titulo-pago">
         <h2 class="aviso__titulo" id="titulo-pago">Pago por Bizum</h2>
+
         <dl class="aviso__datos">
           <div class="aviso__dato">
-            <dt class="aviso__etiqueta">Importe</dt>
-            <dd class="aviso__valor">1,50 € por cada invitado no residente</dd>
+            <dt class="aviso__etiqueta">Importe total</dt>
+            <dd class="aviso__valor">
+              <output class="aviso__total aviso__total--1" for="invitados-1">1,50 €</output>
+              <output class="aviso__total aviso__total--2" for="invitados-2">3,00 €</output>
+              <output class="aviso__total aviso__total--3" for="invitados-3">4,50 €</output>
+            </dd>
           </div>
+
           <div class="aviso__dato">
             <dt class="aviso__etiqueta">Teléfono</dt>
             <dd class="aviso__valor">600 000 000</dd>
           </div>
+
           <div class="aviso__dato">
             <dt class="aviso__etiqueta">Concepto</dt>
-            <dd class="aviso__valor"><code class="aviso__concepto">PADEL 5C 29OCT</code></dd>
+            <dd class="aviso__valor">
+              <code class="aviso__concepto">PADEL 5C 29OCT</code>
+            </dd>
           </div>
         </dl>
       </section>
@@ -80,15 +95,9 @@
       <!-- Fase 4: validación de la aceptación de las normas. -->
       <div class="campo">
         <label>
-          <input
-            type="checkbox"
-            name="normas"
-            required
-            aria-describedby="normas-error"
-          >
+          <input type="checkbox" name="normas" required aria-describedby="normas-error">
           He leído y acepto las <a href="normas.html">normas de uso</a>
         </label>
-
         <p class="campo__error" id="normas-error">
           ⚠ Acepta las normas de uso para confirmar la reserva.
         </p>

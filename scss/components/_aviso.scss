@@ -1,7 +1,10 @@
 @use "../abstracts" as *;
 
+$invitados-max: 3;
+
 @layer components {
   .aviso {
+    display: grid;
     padding: var(--espacio-m);
     border: 2px solid var(--color-acento);
     border-radius: var(--radio-tarjeta);
@@ -34,5 +37,26 @@
   .aviso__concepto {
     font-family: var(--fuente-mono);
     overflow-wrap: anywhere;
+  }
+}
+
+@layer components {
+  // Oculta el aviso cuando no hay invitados.
+  .reserva__formulario:has(:where([name="invitados"][value="0"]:checked)) .aviso {
+    display: none;
+  }
+
+  // Oculta todos los importes inicialmente.
+  .reserva__formulario .aviso__total {
+    display: none;
+  }
+
+  // Genera una regla por cada número de invitados.
+  // Si el máximo fuese 2, cambiaríamos la variable
+  // y eliminaríamos del HTML la opción y el importe de 3.
+  @for $n from 1 through $invitados-max {
+    .reserva__formulario:has(:where([name="invitados"][value="#{$n}"]:checked)) .aviso__total--#{$n} {
+      display: inline;
+    }
   }
 }
