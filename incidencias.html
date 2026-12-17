@@ -31,7 +31,8 @@
     <form action="incidencias.html" method="get">
 
       <!-- Selección del tipo de incidencia. -->
-      <fieldset>
+      <!-- Fase 4: validación del grupo de radios. -->
+      <fieldset class="campo" aria-describedby="tipo-error">
         <legend>Tipo de incidencia</legend>
 
         <label>
@@ -54,6 +55,10 @@
           Queja de convivencia
         </label>
 
+        <p class="campo__error" id="tipo-error">
+          ⚠ Selecciona un tipo de incidencia.
+        </p>
+
         <button class="boton boton--incidencia" type="button">
           Incidencia urgente
         </button>
@@ -74,38 +79,67 @@
         <label for="fecha">Fecha de la incidencia</label>
         <input id="fecha" name="fecha" type="date" required>
 
-        <label for="descripcion">Descripción</label>
-        <textarea
-          id="descripcion"
-          name="descripcion"
-          rows="5"
-          required
-        ></textarea>
+        <!-- Fase 4: validación de la descripción. -->
+        <div class="campo">
+          <label for="descripcion">Descripción</label>
+
+          <textarea
+            id="descripcion"
+            name="descripcion"
+            rows="5"
+            required
+            aria-describedby="descripcion-error"
+          ></textarea>
+
+          <p class="campo__error" id="descripcion-error">
+            ⚠ Describe la incidencia que quieres comunicar.
+          </p>
+        </div>
       </fieldset>
 
       <!-- Datos de contacto para responder a la incidencia. -->
       <fieldset>
         <legend>Datos de contacto</legend>
 
-        <label for="correo">Correo para la respuesta</label>
+        <!-- Fase 4: correo opcional con validación de formato. -->
+        <div class="campo">
+          <label for="correo">Correo para la respuesta (opcional)</label>
 
-        <input
-          id="correo"
-          name="correo"
-          type="email"
-          autocomplete="email"
-        >
+          <input
+            id="correo"
+            name="correo"
+            type="email"
+            autocomplete="email"
+            aria-describedby="correo-error"
+          >
+
+          <p class="campo__error" id="correo-error">
+            ⚠ Introduce un correo electrónico válido o deja el campo vacío.
+          </p>
+        </div>
       </fieldset>
 
       <!-- Confirmación de lectura de la información de privacidad. -->
       <fieldset>
         <legend>Privacidad</legend>
 
-        <label>
-          <input type="checkbox" name="privacidad" required>
-          He leído la
-          <a href="privacidad.html">información sobre privacidad</a>
-        </label>
+        <!-- Fase 4: validación de la casilla de privacidad. -->
+        <div class="campo">
+          <label>
+            <input
+              type="checkbox"
+              name="privacidad"
+              required
+              aria-describedby="privacidad-error"
+            >
+            He leído la
+            <a href="privacidad.html">información sobre privacidad</a>
+          </label>
+
+          <p class="campo__error" id="privacidad-error">
+            ⚠ Confirma que has leído la información sobre privacidad.
+          </p>
+        </div>
       </fieldset>
 
       <button class="boton" type="submit">Enviar incidencia</button>

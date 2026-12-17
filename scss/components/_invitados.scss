@@ -36,7 +36,9 @@
     font-weight: 700;
   }
 
+  // Fase 4: el foco se muestra sobre toda la etiqueta.
   .invitados__opcion:has(:focus-visible) {
-    @include foco-visible;
+    outline: 3px solid var(--color-acento);
+    outline-offset: 2px;
   }
 }

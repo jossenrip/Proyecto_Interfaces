@@ -77,12 +77,22 @@
         </dl>
       </section>
 
-      <p>
+      <!-- Fase 4: validación de la aceptación de las normas. -->
+      <div class="campo">
         <label>
-          <input type="checkbox" name="normas" required>
+          <input
+            type="checkbox"
+            name="normas"
+            required
+            aria-describedby="normas-error"
+          >
           He leído y acepto las <a href="normas.html">normas de uso</a>
         </label>
-      </p>
+
+        <p class="campo__error" id="normas-error">
+          ⚠ Acepta las normas de uso para confirmar la reserva.
+        </p>
+      </div>
 
       <button class="boton boton--bloque" type="submit">Confirmar reserva</button>
       <a class="boton boton--secundario" href="index.html">Volver a los turnos</a>

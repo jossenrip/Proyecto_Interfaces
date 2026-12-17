@@ -70,14 +70,22 @@
       <fieldset class="turnos__grupo">
         <legend>Fecha de la reserva</legend>
 
-        <label for="fecha">Selecciona una fecha</label>
+        <!-- Fase 4: campo con mensaje de error. -->
+        <div class="campo">
+          <label for="fecha">Selecciona una fecha</label>
 
-        <input
-          id="fecha"
-          name="fecha"
-          type="date"
-          required
-        >
+          <input
+            id="fecha"
+            name="fecha"
+            type="date"
+            required
+            aria-describedby="fecha-error"
+          >
+
+          <p class="campo__error" id="fecha-error">
+            ⚠ Elige una fecha para ver los turnos.
+          </p>
+        </div>
       </fieldset>
 
       <!-- Radios para elegir una de las dos pistas del residencial. -->

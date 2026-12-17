@@ -1,0 +1,19 @@
+@use "../abstracts" as *;
+
+@layer base {
+  // Foco visible durante la navegación con teclado.
+  :focus-visible {
+    outline: 3px solid var(--color-acento);
+    outline-offset: 2px;
+  }
+
+  // Controles que no están disponibles.
+  :disabled {
+    cursor: not-allowed;
+  }
+
+  // Campos inválidos después de interactuar.
+  :user-invalid {
+    border-color: var(--color-error);
+  }
+}

@@ -42,10 +42,6 @@
     }
   }
 
-  :focus-visible {
-    @include foco-visible;
-  }
-
   code {
     font-family: var(--fuente-mono);
     font-size: 0.9em;
@@ -109,7 +105,9 @@
     margin-block-end: var(--espacio-xs);
   }
 
-  input:not([type="radio"], [type="checkbox"]),
+  // Fase 4: where() reduce la especificidad para que
+  // el estado :user-invalid pueda cambiar el color del borde.
+  input:where(:not([type="radio"], [type="checkbox"])),
   select {
     @include objetivo-tactil;
 
