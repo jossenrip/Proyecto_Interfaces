@@ -782,6 +782,65 @@
     display: block;
   }
 }
+@layer components {
+  .tema {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espacio-2xs);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .tema__titulo {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .tema__opcion {
+    min-block-size: 2.75rem;
+    min-inline-size: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--espacio-3xs);
+    margin: 0;
+    padding-inline: var(--espacio-2xs);
+    border: 1px solid var(--color-borde-control);
+    border-radius: var(--radio-control);
+    background-color: var(--color-superficie);
+    color: var(--color-texto);
+    font-size: var(--paso-menos-1);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .tema__opcion :where(input) {
+    flex-shrink: 0;
+    margin: 0;
+  }
+  .tema__opcion:has(:checked) {
+    border-color: var(--color-acento);
+    background-color: var(--color-acento);
+    color: var(--color-sobre-acento);
+  }
+  .tema__opcion:has(:checked) :where(input) {
+    accent-color: var(--color-sobre-acento);
+  }
+  .tema__opcion:has(:focus-visible) {
+    outline: 3px solid var(--color-foco);
+    outline-offset: 2px;
+  }
+  .tema__opcion:has(:focus-visible) :where(input:focus-visible) {
+    outline: none;
+  }
+}
 @layer utilities {
   .visualmente-oculto {
     position: absolute !important;

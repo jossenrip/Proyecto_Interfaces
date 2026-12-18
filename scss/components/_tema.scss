@@ -1,0 +1,71 @@
+@use "../abstracts" as *;
+
+@layer components {
+  .tema {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espacio-2xs);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  // Oculta el título visualmente sin eliminarlo
+  // del árbol de accesibilidad.
+  .tema__titulo {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .tema__opcion {
+    @include objetivo-tactil;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--espacio-3xs);
+    margin: 0;
+    padding-inline: var(--espacio-2xs);
+    border: 1px solid var(--color-borde-control);
+    border-radius: var(--radio-control);
+    background-color: var(--color-superficie);
+    color: var(--color-texto);
+    font-size: var(--paso-menos-1);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .tema__opcion :where(input) {
+    flex-shrink: 0;
+    margin: 0;
+  }
+
+  // La opción seleccionada mantiene el radio visible.
+  .tema__opcion:has(:checked) {
+    border-color: var(--color-acento);
+    background-color: var(--color-acento);
+    color: var(--color-sobre-acento);
+  }
+
+  .tema__opcion:has(:checked) :where(input) {
+    accent-color: var(--color-sobre-acento);
+  }
+
+  // El anillo de foco se muestra alrededor de toda la etiqueta.
+  .tema__opcion:has(:focus-visible) {
+    @include foco-visible;
+  }
+
+  .tema__opcion:has(:focus-visible) :where(input:focus-visible) {
+    outline: none;
+  }
+}

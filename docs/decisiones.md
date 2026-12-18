@@ -586,3 +586,134 @@ sin utilizar `!important`.
 Tras restaurar el código original, se ha comprobado el
 funcionamiento del módulo con 0, 1, 2 y 3 invitados, así como
 la reutilización del componente en `guia.html`.
+
+
+### Nuevas mediciones tras incorporar el selector de tema (Fase 4 · S09)
+
+Tras incorporar el selector de tema a la cabecera de todas las páginas, he vuelto a medir la superficie de `<main>` en las páginas Turnos y Confirmar reserva.
+
+He utilizado el mismo procedimiento de medición de la Fase 3, con un viewport de 390 × 844 px, sin realizar scroll y con la opción Sistema seleccionada.
+
+| Página | Viewport | Fase 3 | Fase 4 | Diferencia | Mínimo | Cumple |
+| --- | --- | --- | --- | --- | --- | --- |
+| Turnos | 390 × 844 | 81,3 % | 75,0 % | −6,3 pp | 50 % | Sí |
+| Confirmar reserva | 390 × 844 | 81,3 % | 75,0 % | −6,3 pp | 50 % | Sí |
+
+La incorporación del selector de tema ha aumentado el espacio ocupado por la cabecera. Respecto a las mediciones originales de la Fase 3, la superficie de `<main>` se ha reducido en 6,3 puntos porcentuales en ambas páginas.
+
+**Resultado:** las dos páginas cumplen el mínimo del 50 % exigido en la Fase 4 y disponen de un margen de 25 puntos porcentuales sobre dicho mínimo.
+
+No ha sido necesario compactar el selector de tema ni reducir sus objetivos táctiles. Se mantienen las tres opciones visibles, la navegación mediante teclado y los indicadores de foco.
+
+Los porcentajes se han calculado mediante el script original de la Fase 3, sin descontar posibles superposiciones de elementos fijos.
+
+
+## Selector de tema en todas las páginas (Fase 4 · S09)
+
+### Implementación
+
+He incorporado un selector de tema común a las ocho páginas principales, a la guía de componentes y a las dos plantillas del proyecto.
+
+El selector está situado dentro de `.cabecera__interior`, después del menú de navegación, y permite elegir entre tres opciones:
+
+- **Sistema:** utiliza la preferencia de color del sistema operativo.
+- **Claro:** fuerza el tema claro.
+- **Oscuro:** fuerza el tema oscuro.
+
+La opción Sistema está seleccionada inicialmente.
+
+El funcionamiento se realiza exclusivamente mediante HTML y CSS, sin utilizar JavaScript.
+
+### Funcionamiento de la capa tokens
+
+La propiedad `color-scheme` permite establecer el esquema de color utilizado por la interfaz.
+
+Las siguientes reglas permiten forzar un tema concreto:
+
+```scss
+:where(:root:has([name="tema"][value="claro"]:checked)) {
+  color-scheme: light;
+}
+
+:where(:root:has([name="tema"][value="oscuro"]:checked)) {
+  color-scheme: dark;
+}
+```
+
+El uso de `:has()` permite comprobar qué opción está seleccionada y aplicar el tema correspondiente a la raíz del documento.
+
+El selector incluye el atributo `name="tema"` para evitar que otros controles de la página puedan activar accidentalmente un tema.
+
+Al envolver las reglas en `:where()`, su especificidad es (0,0,0).
+
+### Componente reutilizable
+
+Los estilos del selector se encuentran en `scss/components/_tema.scss`, dentro de la capa `components`.
+
+Se utiliza la metodología BEM:
+
+- `.tema`: contenedor del grupo de opciones.
+- `.tema__titulo`: nombre accesible del grupo.
+- `.tema__opcion`: etiqueta de cada opción.
+- `.tema__opcion:has(:checked)`: estado seleccionado.
+- `.tema__opcion:has(:focus-visible)`: estado de foco mediante teclado.
+
+Los colores, espacios y dimensiones se obtienen mediante tokens y mixins del proyecto.
+
+### Accesibilidad
+
+El selector mantiene los controles radio nativos y utiliza un `fieldset` con su correspondiente `legend`.
+
+El título del grupo está oculto visualmente, pero sigue disponible para las tecnologías de asistencia.
+
+Se han comprobado los siguientes aspectos:
+
+- Objetivos táctiles de al menos 44 × 44 px.
+- Navegación mediante Tab y las flechas del teclado.
+- Anillo de foco visible alrededor de la etiqueta.
+- Nombre accesible "Tema" y rol de grupo.
+- Radio seleccionado visible, evitando depender únicamente del color.
+- Legibilidad de los componentes en ambos temas.
+
+### Comportamiento responsive
+
+Se han realizado comprobaciones a 390 × 844 y 1440 × 900 en los once archivos HTML adaptados.
+
+Las nuevas mediciones de `<main>` a 390 × 844 son del 75,0 % tanto en Turnos como en Confirmar reserva.
+
+Ambas páginas superan en 25 puntos porcentuales el mínimo del 50 % establecido en el enunciado.
+
+No ha sido necesario compactar el selector ni reducir los objetivos táctiles.
+
+### Limitación: ausencia de persistencia
+
+La elección manual del tema no se conserva entre páginas mediante almacenamiento local, cookies ni JavaScript.
+
+En una nueva navegación, la opción inicial vuelve a ser Sistema.
+
+Esta limitación está relacionada con la heurística de Nielsen de control y libertad del usuario: el usuario puede cambiar libremente el tema, aunque su elección no se conserva automáticamente entre páginas.
+
+Se mantiene esta limitación para respetar el requisito de implementar la funcionalidad exclusivamente mediante HTML y CSS.
+
+### Comprobaciones realizadas
+
+Se han completado 66 comprobaciones correspondientes a los once archivos HTML y seis criterios de validación, además de diez comprobaciones adicionales de funcionamiento y accesibilidad.
+
+También se ha comprobado que los estados de validación de los formularios y el módulo condicional de invitados siguen funcionando correctamente.
+
+### Evidencias
+
+| Evidencia | Captura |
+| --- | --- |
+| Tema claro en móvil | [01-tema-claro.png](docs/fase4/tema/01-tema-claro.png) |
+| Tema oscuro en móvil | [02-tema-oscuro.png](docs/fase4/tema/02-tema-oscuro.png) |
+| Sistema con preferencia clara | [03-sistema-claro.png](docs/fase4/tema/03-sistema-claro.png) |
+| Sistema con preferencia oscura | [04-sistema-oscuro.png](docs/fase4/tema/04-sistema-oscuro.png) |
+| Preferencia manual sobre el sistema | [05-preferencia-manual.png](docs/fase4/tema/05-preferencia-manual.png) |
+| Foco visible mediante teclado | [06-foco-teclado.png](docs/fase4/tema/06-foco-teclado.png) |
+| Nombre accesible del grupo | [07-nombre-accesible.png](docs/fase4/tema/07-nombre-accesible.png) |
+| Objetivos táctiles | [08-objetivos-tactiles.png](docs/fase4/tema/08-objetivos-tactiles.png) |
+| Aviso de Bizum en tema oscuro | [09-reserva-bizum-oscuro.png](docs/fase4/tema/09-reserva-bizum-oscuro.png) |
+| Validación de incidencias en oscuro | [10-incidencias-error-oscuro.png](docs/fase4/tema/10-incidencias-error-oscuro.png) |
+| Medición de main en Turnos | [11-main-index-390.png](docs/fase4/tema/11-main-index-390.png) |
+| Medición de main en Confirmar reserva | [12-main-reservas-390.png](docs/fase4/tema/12-main-reservas-390.png) |
