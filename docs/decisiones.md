@@ -347,8 +347,8 @@ El conflicto se resuelve sin utilizar `!important`, selectores de ID ni aumentar
 
 ### Evidencias
 
-- [Cascada del menú a 390 px](docs/cascada/conflicto-menu-390.png).
-- [Cascada del menú a 768 px](docs/cascada/conflicto-menu-768.png).
+- [Cascada del menú a 390 px](cascada/conflicto-menu-390.png).
+- [Cascada del menú a 768 px](cascada/conflicto-menu-768.png).
 
 Esta solución mantiene la estrategia Mobile-First y facilita el mantenimiento del código SCSS.
 
@@ -441,13 +441,13 @@ correspondiente a la opción seleccionada.
 
 | Evidencia | Captura |
 |---|---|
-| Sin invitados | [Captura 01](docs/fase4/invitados/01-sin-invitados.png) |
-| Un invitado | [Captura 02](docs/fase4/invitados/02-un-invitado.png) |
-| Dos invitados | [Captura 03](docs/fase4/invitados/03-dos-invitados.png) |
-| Tres invitados | [Captura 04](docs/fase4/invitados/04-tres-invitados.png) |
-| Tres invitados en escritorio | [Captura 05](docs/fase4/invitados/05-tres-invitados-escritorio.png) |
-| Reutilización en la guía | [Captura 06](docs/fase4/invitados/06-aviso-guia.png) |
-| Bucle Sass y CSS generado | [Captura 07](docs/fase4/invitados/07-bucle-for-css.png) |
+| Sin invitados | [Captura 01](fase4/invitados/01-sin-invitados.png) |
+| Un invitado | [Captura 02](fase4/invitados/02-un-invitado.png) |
+| Dos invitados | [Captura 03](fase4/invitados/03-dos-invitados.png) |
+| Tres invitados | [Captura 04](fase4/invitados/04-tres-invitados.png) |
+| Tres invitados en escritorio | [Captura 05](fase4/invitados/05-tres-invitados-escritorio.png) |
+| Reutilización en la guía | [Captura 06](fase4/invitados/06-aviso-guia.png) |
+| Bucle Sass y CSS generado | [Captura 07](fase4/invitados/07-bucle-for-css.png) |
 
 ### Conflicto de cascada y especificidad n.º 2
 
@@ -529,8 +529,8 @@ Al seleccionar 0 invitados, el aviso desaparece.
 
 **Evidencias**
 
-- [Conflicto entre capas](docs/fase4/cascada/01-conflicto-capas.png).
-- [Conflicto entre capas resuelto](docs/fase4/cascada/02-conflicto-capas-resuelto.png).
+- [Conflicto entre capas](fase4/cascada/01-conflicto-capas.png).
+- [Conflicto entre capas resuelto](fase4/cascada/02-conflicto-capas-resuelto.png).
 
 #### Experimento 2: conflicto por orden de declaración
 
@@ -569,8 +569,8 @@ seleccionado.
 
 **Evidencias**
 
-- [Conflicto por orden](docs/fase4/cascada/03-conflicto-orden.png).
-- [Conflicto por orden resuelto](docs/fase4/cascada/04-conflicto-orden-resuelto.png).
+- [Conflicto por orden](fase4/cascada/03-conflicto-orden.png).
+- [Conflicto por orden resuelto](fase4/cascada/04-conflicto-orden-resuelto.png).
 
 #### Conclusión
 
@@ -705,18 +705,18 @@ También se ha comprobado que los estados de validación de los formularios y el
 
 | Evidencia | Captura |
 | --- | --- |
-| Tema claro en móvil | [01-tema-claro.png](docs/fase4/tema/01-tema-claro.png) |
-| Tema oscuro en móvil | [02-tema-oscuro.png](docs/fase4/tema/02-tema-oscuro.png) |
-| Sistema con preferencia clara | [03-sistema-claro.png](docs/fase4/tema/03-sistema-claro.png) |
-| Sistema con preferencia oscura | [04-sistema-oscuro.png](docs/fase4/tema/04-sistema-oscuro.png) |
-| Preferencia manual sobre el sistema | [05-preferencia-manual.png](docs/fase4/tema/05-preferencia-manual.png) |
-| Foco visible mediante teclado | [06-foco-teclado.png](docs/fase4/tema/06-foco-teclado.png) |
-| Nombre accesible del grupo | [07-nombre-accesible.png](docs/fase4/tema/07-nombre-accesible.png) |
-| Objetivos táctiles | [08-objetivos-tactiles.png](docs/fase4/tema/08-objetivos-tactiles.png) |
-| Aviso de Bizum en tema oscuro | [09-reserva-bizum-oscuro.png](docs/fase4/tema/09-reserva-bizum-oscuro.png) |
-| Validación de incidencias en oscuro | [10-incidencias-error-oscuro.png](docs/fase4/tema/10-incidencias-error-oscuro.png) |
-| Medición de main en Turnos | [11-main-index-390.png](docs/fase4/tema/11-main-index-390.png) |
-| Medición de main en Confirmar reserva | [12-main-reservas-390.png](docs/fase4/tema/12-main-reservas-390.png) |
+| Tema claro en móvil | [01-tema-claro.png](fase4/temas/01-tema-claro.png) |
+| Tema oscuro en móvil | [02-tema-oscuro.png](fase4/temas/02-tema-oscuro.png) |
+| Sistema con preferencia clara | [03-sistema-claro.png](fase4/temas/03-sistema-claro.png) |
+| Sistema con preferencia oscura | [04-sistema-oscuro.png](fase4/temas/04-sistema-oscuro.png) |
+| Preferencia manual sobre el sistema | [05-preferencia-manual.png](fase4/temas/05-preferencia-manual.png) |
+| Foco visible mediante teclado | [06-foco-teclado.png](fase4/temas/06-foco-teclado.png) |
+| Nombre accesible del grupo | [07-nombre-accesible.png](fase4/temas/07-nombre-accesible.png) |
+| Objetivos táctiles | [08-objetivos-tactiles.png](fase4/temas/08-objetivos-tactiles.png) |
+| Aviso de Bizum en tema oscuro | [09-reserva-bizum-oscuro.png](fase4/temas/09-reserva-bizum-oscuro.png) |
+| Validación de incidencias en oscuro | [10-incidencias-error-oscuro.png](fase4/temas/10-incidencias-error-oscuro.png) |
+| Medición de main en Turnos | [11-main-index-390.png](fase4/temas/11-main-index-390.png) |
+| Medición de main en Confirmar reserva | [12-main-reservas-390.png](fase4/temas/12-main-reservas-390.png) |
 
 
 ### Hoja alternativa de impresión
@@ -810,16 +810,16 @@ La compilación y las comprobaciones automáticas mediante
 
 #### Evidencias
 
-- [Justificante en tema oscuro](docs/fase4/impresion/01-justificante-oscuro.png)
-- [Impresión a 1440 px](docs/fase4/impresion/02-impresion-1440.png)
-- [Impresión a 390 px](docs/fase4/impresion/03-impresion-390.png)
-- [Prioridad de la capa impresion](docs/fase4/impresion/04-conflicto-capas-impresion.png)
-- [Tokens de impresión](docs/fase4/impresion/05-tokens-impresion.png)
-- [Elementos interactivos ocultos](docs/fase4/impresion/06-elementos-ocultos.png)
-- [Direcciones de los enlaces](docs/fase4/impresion/07-enlaces-impresion.png)
-- [Prevención de cortes](docs/fase4/impresion/08-break-inside.png)
-- [CSS de impresión generado](docs/fase4/impresion/09-css-impresion-generado.png)
-- [Recuperación del aspecto de pantalla](docs/fase4/impresion/10-restauracion-pantalla.png)
+- [Justificante en tema oscuro](fase4/impresion/01-justificante-oscuro.png)
+- [Impresión a 1440 px](fase4/impresion/02-impresion-1440.png)
+- [Impresión a 390 px](fase4/impresion/03-impresion-390.png)
+- [Prioridad de la capa impresion](fase4/impresion/04-conflicto-capas-impresion.png)
+- [Tokens de impresión](fase4/impresion/05-tokens-impresion.png)
+- [Elementos interactivos ocultos](fase4/impresion/06-elementos-ocultos.png)
+- [Direcciones de los enlaces](fase4/impresion/07-enlaces-impresion.png)
+- [Prevención de cortes](fase4/impresion/08-break-inside.png)
+- [CSS de impresión generado](fase4/impresion/09-css-impresion-generado.png)
+- [Recuperación del aspecto de pantalla](fase4/impresion/10-restauracion-pantalla.png)
 
 
 #### Generación del justificante en PDF
@@ -856,9 +856,134 @@ sin desbordamientos, cortes ni pérdida de información.
 
 **Documento final:**
 
-- [Justificante de reserva en PDF](docs/justificante.pdf)
+- [Justificante de reserva en PDF](justificante.pdf)
 
 **Evidencias adicionales:**
 
-- [Vista previa de impresión](docs/fase4/impresion/11-vista-previa-pdf.png)
-- [Justificante PDF final](docs/fase4/impresion/12-justificante-pdf-final.png)
+- [Vista previa de impresión](fase4/impresion/11-vista-previa-pdf.png)
+- [Justificante PDF final](fase4/impresion/12-justificante-pdf-final.png)
+
+## Barra de ocupación en Mis turnos (Fase 4 · S09)
+
+### Implementación y justificación
+
+Se ha añadido una columna de ocupación a la tabla de Mis turnos,
+manteniendo los encabezados semánticos y la estructura original.
+
+El componente `.ocupacion` utiliza CSS Grid para distribuir
+verticalmente la barra gráfica y el texto de ocupación.
+
+El porcentaje se proporciona desde el HTML mediante la propiedad
+personalizada `--ocupacion`.
+
+El pseudoelemento `::before` representa gráficamente el porcentaje
+mediante un degradado lineal. Los colores, el tamaño y el radio
+de la barra se obtienen del sistema de tokens.
+
+Se ha elegido esta solución porque permite reutilizar el componente
+con diferentes porcentajes sin duplicar reglas CSS ni utilizar
+JavaScript.
+
+### Accesibilidad
+
+La ocupación no se comunica únicamente mediante el color,
+sino también mediante los textos:
+
+- 3 de 4 plazas.
+- 2 de 4 plazas.
+
+El contraste del borde respecto a la superficie se ha medido
+mediante los colores calculados por el navegador.
+
+| Tema | Contraste obtenido | Mínimo exigido | Cumple |
+| --- | --- | --- | --- |
+| Claro | 6,74:1 | 3:1 | Sí |
+| Oscuro | 5,87:1 | 3:1 | Sí |
+
+### Valor de reserva
+
+La expresión `var(--ocupacion, 0%)` permite mantener un
+comportamiento visual controlado cuando no se proporciona
+el porcentaje.
+
+Se ha eliminado temporalmente la propiedad mediante DevTools.
+La barra ha quedado vacía, manteniendo su borde y su texto.
+
+Al recargar la página se ha recuperado el porcentaje original
+del 75 %.
+
+### Resolución del desbordamiento horizontal
+
+Durante las pruebas a 360 px se detectó que el contenido
+alcanzaba un ancho de 428 px.
+
+Se comprobó mediante DevTools que la rejilla principal
+y el posicionamiento de elementos absolutos dentro de la
+tabla contribuían al desbordamiento.
+
+La incorporación de:
+
+    grid-template-columns: minmax(0, 1fr);
+
+en `.pagina` redujo el ancho del contenido de 428 a 381 px.
+
+Posteriormente, se añadió:
+
+    position: relative;
+
+en `.desplazable`, estableciendo una referencia para los
+elementos posicionados de forma absoluta dentro del
+contenedor.
+
+| Estado | Ancho del contenido | Desbordamiento |
+| --- | --- | --- |
+| Inicial | 428 px | 68 px |
+| Primera corrección | 381 px | 21 px |
+| Segunda corrección | 360 px | 0 px |
+
+No se ha utilizado `overflow-x: hidden` para ocultar el
+problema.
+
+Se conserva el desplazamiento horizontal interno de la
+tabla, evitando reducir excesivamente el texto, las barras
+y los objetivos táctiles de los botones.
+
+### Cancelación deshabilitada
+
+Se ha representado el caso de una reserva cuya cancelación
+no está disponible porque faltan menos de dos horas.
+
+El botón deshabilitado utiliza el atributo `disabled` y
+`aria-describedby` para asociar el motivo de la restricción.
+
+La explicación se mantiene visible para que el usuario
+pueda comprender por qué no puede realizar la acción.
+
+### Comprobaciones de regresión
+
+Se han superado 40 comprobaciones de regresión, incluyendo
+las ocho páginas principales a 360, 768 y 1440 px.
+
+Las mediciones de main en Turnos y Confirmar reserva
+se mantienen en el 75,0 % a 390 × 844 px después de
+las correcciones responsive.
+
+La compilación Sass y la validación mediante Stylelint
+terminan sin errores.
+
+### Evidencias
+
+| Evidencia | Captura |
+| --- | --- |
+| Ocupación en escritorio | [Captura 01](fase4/ocupacion/01-ocupacion-escritorio.png) |
+| Ocupación en móvil | [Captura 02](fase4/ocupacion/02-ocupacion-movil.png) |
+| Desplazamiento interno | [Captura 03](fase4/ocupacion/03-desplazamiento-tabla.png) |
+| Ausencia de desbordamiento | [Captura 04](fase4/ocupacion/04-sin-desbordamiento.png) |
+| Tema oscuro | [Captura 05](fase4/ocupacion/05-ocupacion-oscuro.png) |
+| Contraste claro | [Captura 06](fase4/ocupacion/06-contraste-claro.png) |
+| Contraste oscuro | [Captura 07](fase4/ocupacion/07-contraste-oscuro.png) |
+| Cancelación deshabilitada | [Captura 08](fase4/ocupacion/08-cancelacion-deshabilitada.png) |
+| Descripción accesible | [Captura 09](fase4/ocupacion/09-descripcion-accesible.png) |
+| Valor de reserva | [Captura 10](fase4/ocupacion/10-fallback-ocupacion.png) |
+| Foco mediante teclado | [Captura 11](fase4/ocupacion/11-foco-teclado.png) |
+| CSS generado | [Captura 12](fase4/ocupacion/12-css-ocupacion.png) |

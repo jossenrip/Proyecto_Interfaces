@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="es">
 <head>
@@ -46,39 +47,50 @@
     <h1>Mis turnos</h1>
 
     <div class="desplazable" role="region" aria-label="Tabla de mis reservas" tabindex="0">
-    <table>
-      <caption>Reservas activas de la vivienda 5.º C</caption>
-      <thead>
-        <tr>
-          <th scope="col">Fecha</th>
-          <th scope="col">Hora</th>
-          <th scope="col">Pista</th>
-          <th scope="col">Acción</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>29 oct 2026</td>
-          <td>08:00 – 09:00</td>
-          <td>Central</td>
-          <td>
-            <button class="boton boton--secundario" type="button">
-              Cancelar<span class="visualmente-oculto"> reserva del 29 de octubre</span>
-            </button>
-          </td>
-        </tr>
-        <tr>
-          <td>3 nov 2026</td>
-          <td>18:00 – 19:00</td>
-          <td>Norte</td>
-          <td>
-            <button class="boton boton--secundario" type="button">
-              Cancelar<span class="visualmente-oculto"> reserva del 3 de noviembre</span>
-            </button>
-          </td>
-        </tr>
-      </tbody>
-    </table>
+      <table>
+        <caption>Reservas activas de la vivienda 5.º C</caption>
+        <thead>
+          <tr>
+            <th scope="col">Fecha</th>
+            <th scope="col">Hora</th>
+            <th scope="col">Pista</th>
+            <th scope="col">Ocupación</th>
+            <th scope="col">Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>29 oct 2026</td>
+            <td>08:00 – 09:00</td>
+            <td>Central</td>
+            <td>
+              <span class="ocupacion" style="--ocupacion: 75%">3 de 4 plazas</span>
+            </td>
+            <td>
+              <button class="boton boton--secundario"
+                      type="button"
+                      disabled
+                      aria-describedby="cancelacion-motivo">
+                Cancelar<span class="visualmente-oculto"> reserva del 29 de octubre</span>
+              </button>
+              <small id="cancelacion-motivo">Menos de 2 h para el inicio del turno.</small>
+            </td>
+          </tr>
+          <tr>
+            <td>3 nov 2026</td>
+            <td>18:00 – 19:00</td>
+            <td>Norte</td>
+            <td>
+              <span class="ocupacion" style="--ocupacion: 50%">2 de 4 plazas</span>
+            </td>
+            <td>
+              <button class="boton boton--secundario" type="button">
+                Cancelar<span class="visualmente-oculto"> reserva del 3 de noviembre</span>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
     </div>
 
     <p><a class="boton" href="index.html">Reservar otro turno</a></p>
