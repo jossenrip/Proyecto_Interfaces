@@ -820,3 +820,45 @@ La compilación y las comprobaciones automáticas mediante
 - [Prevención de cortes](docs/fase4/impresion/08-break-inside.png)
 - [CSS de impresión generado](docs/fase4/impresion/09-css-impresion-generado.png)
 - [Recuperación del aspecto de pantalla](docs/fase4/impresion/10-restauracion-pantalla.png)
+
+
+#### Generación del justificante en PDF
+
+Se ha generado el justificante de reserva mediante la función
+de impresión de Chrome (`Ctrl + P`), utilizando la hoja
+alternativa de impresión desarrollada en Sass.
+
+El documento se ha obtenido partiendo del tema Oscuro para
+comprobar que la capa `impresion` prevalece sobre el tema
+seleccionado en pantalla.
+
+| Característica | Resultado |
+| --- | --- |
+| Formato | PDF |
+| Tamaño del papel | A4 (210 × 297 mm) |
+| Orientación | Vertical |
+| Número de páginas | 1 |
+| Márgenes definidos mediante CSS | 15 mm |
+| Escala | Predeterminada |
+| Colores | Negro sobre blanco |
+| Encabezados y pies del navegador | Desactivados |
+| Gráficos de fondo | Desactivados |
+| Elementos interactivos | Ocultos |
+| Datos de la reserva | Completos y legibles |
+| Texto seleccionable | Sí |
+
+El documento se ha generado sin modificar manualmente la escala
+ni los márgenes de impresión, respetando las reglas definidas
+mediante `@page` y `@media print`.
+
+Se ha comprobado que el justificante ocupa una única página,
+sin desbordamientos, cortes ni pérdida de información.
+
+**Documento final:**
+
+- [Justificante de reserva en PDF](docs/justificante.pdf)
+
+**Evidencias adicionales:**
+
+- [Vista previa de impresión](docs/fase4/impresion/11-vista-previa-pdf.png)
+- [Justificante PDF final](docs/fase4/impresion/12-justificante-pdf-final.png)
