@@ -1,0 +1,60 @@
+@use "../abstracts" as *;
+
+// Formato y márgenes del papel.
+@page {
+  size: a4;
+  margin: 15mm;
+}
+
+@layer impresion {
+  @media print {
+    // Fuerza el esquema claro y genera los tokens de impresión.
+    :root {
+      color-scheme: light;
+
+      @each $nombre, $valor in $impresion {
+        --color-#{$nombre}: #{$valor};
+      }
+    }
+
+    // Elimina la distribución específica de pantalla.
+    .pagina {
+      display: block;
+      min-block-size: auto;
+      padding-block-end: 0;
+    }
+
+    // Oculta los elementos que no son útiles en papel.
+    .salto,
+    .menu,
+    .tema,
+    .pie__enlaces,
+    .boton {
+      display: none;
+    }
+
+    // Elimina los fondos de la cabecera y el pie.
+    .cabecera,
+    .pie {
+      background: none;
+    }
+
+    // Mantiene los enlaces con el color del texto.
+    a {
+      color: inherit;
+    }
+
+    // Muestra la dirección de los enlaces útiles en papel.
+    a:where([href]:not([href^="#"], [href^="mailto:"], .cabecera__marca))::after {
+      content: " (" attr(href) ")";
+      overflow-wrap: anywhere;
+    }
+
+    // Evita dividir bloques de información entre páginas.
+    dl,
+    table,
+    .aviso {
+      break-inside: avoid;
+    }
+  }
+}

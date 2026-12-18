@@ -717,3 +717,106 @@ También se ha comprobado que los estados de validación de los formularios y el
 | Validación de incidencias en oscuro | [10-incidencias-error-oscuro.png](docs/fase4/tema/10-incidencias-error-oscuro.png) |
 | Medición de main en Turnos | [11-main-index-390.png](docs/fase4/tema/11-main-index-390.png) |
 | Medición de main en Confirmar reserva | [12-main-reservas-390.png](docs/fase4/tema/12-main-reservas-390.png) |
+
+
+### Hoja alternativa de impresión
+
+Se ha implementado una hoja de estilos alternativa para adaptar
+el justificante de reserva al medio impreso, reutilizando el mismo
+HTML y sin necesidad de JavaScript.
+
+#### Arquitectura Sass
+
+La hoja de impresión se organiza mediante los siguientes archivos:
+
+- `scss/_capas.scss`: incorpora la capa `impresion` después de
+  `components` y antes de `utilities`.
+- `scss/abstracts/_tokens.scss`: contiene el mapa `$impresion`
+  con los 16 tokens semánticos de color.
+- `scss/themes/_index.scss`: expone el módulo de impresión.
+- `scss/themes/_impresion.scss`: contiene las reglas de impresión.
+- `scss/main.scss`: integra el módulo mediante `@use "themes"`.
+
+El orden de las capas es:
+
+```css
+@layer reset, tokens, base, layout, components, impresion, utilities;
+```
+
+#### Adaptación al medio impreso
+
+La regla `@page` establece el formato A4 con márgenes de 15 mm.
+Las reglas específicas se encuentran dentro de `@media print`
+y de la capa `impresion`.
+
+Mediante un bucle `@each` se generan las 16 propiedades
+personalizadas CSS correspondientes al mapa `$impresion`.
+
+Se fuerza `color-scheme: light` para garantizar que el tema
+seleccionado en pantalla no determine el aspecto de la impresión.
+
+| Elemento | Adaptación para impresión |
+| --- | --- |
+| Colores | Negro sobre blanco |
+| Distribución | Flujo de bloques |
+| Menú | Oculto |
+| Selector de tema | Oculto |
+| Botones | Ocultos |
+| Enlaces legales del pie | Ocultos |
+| Cabecera y pie | Fondos transparentes |
+| Enlaces normales | Dirección añadida mediante `::after` |
+| Listas, tablas y avisos | `break-inside: avoid` |
+
+#### Especificidad de los enlaces
+
+El selector utilizado para añadir la dirección de los enlaces es:
+
+```scss
+a:where([href]:not([href^="#"], [href^="mailto:"], .cabecera__marca))::after
+```
+
+Su especificidad es `(0,0,2)`:
+
+- `a`: (0,0,1).
+- `:where(...)`: (0,0,0).
+- `::after`: (0,0,1).
+
+El uso de `:where()` permite establecer las excepciones sin
+aumentar la especificidad del selector.
+
+No se añade la dirección a los enlaces internos, los enlaces
+de correo electrónico ni al enlace de marca de la cabecera.
+
+#### Validación técnica
+
+Se han realizado 41 comprobaciones mediante Chrome DevTools.
+
+| Grupo de comprobaciones | Resultado |
+| --- | --- |
+| Adaptación a 390 y 1440 px | 18/18 |
+| Independencia del tema seleccionado | 3/3 |
+| Pruebas de regresión | 8/8 |
+| Comprobaciones técnicas finales | 12/12 |
+| Total | 41/41 |
+
+Se ha comprobado que la capa `impresion` prevalece sobre
+`tokens` aunque el tema Oscuro permanezca seleccionado.
+
+Al desactivar la emulación de impresión se recupera el aspecto
+normal de la página y sus elementos interactivos.
+
+La compilación y las comprobaciones automáticas mediante
+`npm run check` se completan sin errores.
+
+#### Evidencias
+
+- [Justificante en tema oscuro](docs/fase4/impresion/01-justificante-oscuro.png)
+- [Impresión a 1440 px](docs/fase4/impresion/02-impresion-1440.png)
+- [Impresión a 390 px](docs/fase4/impresion/03-impresion-390.png)
+- [Prioridad de la capa impresion](docs/fase4/impresion/04-conflicto-capas-impresion.png)
+- [Tokens de impresión](docs/fase4/impresion/05-tokens-impresion.png)
+- [Elementos interactivos ocultos](docs/fase4/impresion/06-elementos-ocultos.png)
+- [Direcciones de los enlaces](docs/fase4/impresion/07-enlaces-impresion.png)
+- [Prevención de cortes](docs/fase4/impresion/08-break-inside.png)
+- [CSS de impresión generado](docs/fase4/impresion/09-css-impresion-generado.png)
+- [Recuperación del aspecto de pantalla](docs/fase4/impresion/10-restauracion-pantalla.png)
